@@ -2,12 +2,12 @@
 
 ## Συμμετέχοντες
 
-- [Μηνάς Δημήτριος](https://github.com/Dimitrovitsm)
-- [Τσίνταλης Χρήστος](https://github.com/ChristosTsintalis)
-- Σαραντίδη Μαρία Αγγελική
 - Κιοσέ Νικολέτα
+- [Μηνάς Δημήτριος](https://github.com/Dimitrovitsm)
 - [Νάθενα Καλλιόπη](https://github.com/kallnath1)
-- [Αναστάσιος Τσίμπλινας](https://github.com/webartcode)
+- Σαραντίδη Μαρία Αγγελική
+- [Τσίμπλινας Αναστάσιος](https://github.com/webartcode)
+- [Τσίνταλης Χρήστος](https://github.com/ChristosTsintalis)
 
 ## Δραστηριότητες
 
