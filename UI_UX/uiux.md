@@ -77,3 +77,24 @@
 - Cover illustrator: M. Salvi
 - Provider: Biblioteca Nacional de España
 - License: CC BY-NC-SA
+- 
+## UML Use Case Diagram – Version 2
+
+**Status:** Revised draft – For team discussion
+
+### Changes from Version 1
+
+- Προσθήκη προβολής λίστας προσωπικών διαδρομών.
+- Προσθήκη επεξεργασίας τίτλου και περιγραφής.
+- Προσθήκη διαγραφής προσωπικής διαδρομής.
+- Καταγραφή περιορισμών ιδιοκτησίας και πρόσβασης.
+- Καταγραφή αποτροπής διπλής προσθήκης τεκμηρίων.
+- Καταγραφή απαίτησης transaction κατά την αναδιάταξη στάσεων.
+
+![Use Case Diagram v2](Use_Case_Diagram_v2.png)
+
+[Editable Draw.io file](Use_Case_Diagram_v2.drawio)
+
+Η αναθεώρηση βασίζεται στις μέχρι στιγμής διαθέσιμες
+λειτουργικές απαιτήσεις της ομάδας.
+
