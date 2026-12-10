@@ -497,3 +497,121 @@ main {
     grid-template-columns: 1fr;
   }
 }
+/* =========================================
+   Σελίδα Σύνδεσης (login.html)
+   ========================================= */
+.login-page {
+  padding: 56px 0 80px;
+  display: flex;
+  align-items: center;
+}
+
+.login-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.login-image-wrapper {
+  background-color: var(--placeholder-stone);
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 4px 20px rgba(34, 57, 46, 0.06);
+}
+
+.login-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.login-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 48px 44px;
+  box-shadow: 0 4px 20px rgba(34, 57, 46, 0.04);
+}
+
+.login-card h1 {
+  font-size: 2.15rem;
+  font-weight: 800;
+  color: var(--green-dark);
+  margin-bottom: 12px;
+  letter-spacing: -0.4px;
+}
+
+.login-subtitle {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  max-width: 400px;
+}
+
+.login-form .form-group {
+  margin-bottom: 20px;
+}
+
+.login-form label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 8px;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid #cfd3cc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--green-dark);
+  background-color: var(--surface-white);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-form input::placeholder {
+  color: #8f9691;
+}
+
+.login-form input:focus {
+  border-color: var(--green-dark);
+  box-shadow: 0 0 0 3px rgba(34, 57, 46, 0.1);
+}
+
+.btn-login {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  margin-top: 8px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+@media (max-width: 850px) {
+  .login-page {
+    padding: 36px 0 60px;
+  }
+
+  .login-layout {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 0 auto;
+    gap: 28px;
+  }
+
+  .login-image-wrapper {
+    aspect-ratio: 16 / 10;
+  }
+
+  .login-card {
+    padding: 32px 24px;
+  }
+}
