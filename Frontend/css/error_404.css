@@ -1,0 +1,134 @@
+/* Βασικό Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-cream: #f6f5f0;
+  --green-dark: #22392e;
+  --green-hover: #172820;
+  --text-muted: #626b66;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--green-dark);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Πάνω μπάρα (Navbar) */
+.navbar {
+  background-color: var(--green-dark);
+  padding: 18px 0;
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.3px;
+}
+
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+}
+
+.nav-menu a {
+  color: #e6eae7;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+  color: #ffffff;
+}
+
+/* Περιοχή 404 */
+.error-page {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 24px 80px;
+  text-align: center;
+}
+
+.error-content {
+  max-width: 480px;
+}
+
+.error-code {
+  font-size: 7.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--green-dark);
+  letter-spacing: -2px;
+  margin-bottom: 18px;
+}
+
+.error-title {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 12px;
+}
+
+.error-message {
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.btn-home {
+  display: inline-block;
+  background-color: var(--green-dark);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 13px 28px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn-home:hover {
+  background-color: var(--green-hover);
+}
+
+/* Responsive για κινητά */
+@media (max-width: 768px) {
+  .navbar-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .error-code {
+    font-size: 5.5rem;
+  }
+
+  .error-title {
+    font-size: 1.5rem;
+  }
+}
