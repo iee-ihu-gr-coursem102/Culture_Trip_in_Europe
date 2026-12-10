@@ -81,11 +81,9 @@ function Stop-ServerProcess($server) {
 
 function Start-Server {
     $frontendPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'Frontend'
-    $homepage = Join-Path $frontendPath 'index.html'
-    $guestHomepage = Join-Path $frontendPath 'guest_index.html'
-    if (-not (Test-Path -LiteralPath $homepage -PathType Leaf) -and
-        -not (Test-Path -LiteralPath $guestHomepage -PathType Leaf)) {
-        throw "Homepage missing. Expected index.html or guest_index.html in $frontendPath."
+    $homepage = Join-Path $frontendPath 'guest_index.html'
+    if (-not (Test-Path -LiteralPath $homepage -PathType Leaf)) {
+        throw "Homepage missing: $homepage"
     }
 
     $server = Get-ServerProcess
