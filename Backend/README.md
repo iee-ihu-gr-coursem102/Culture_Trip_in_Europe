@@ -1,8 +1,9 @@
 # Flask and MySQL starter
 
 Flask serves HTML from `Frontend/`, CSS from `Frontend/css/`, and JavaScript from
-`Frontend/js/`. The homepage is `Frontend/index.html`. Existing links such as
-`search.html` and `css/style.css` work as written.
+`Frontend/js/`. A fresh checkout serves `guest_index.html` as the homepage and
+`guest_search.html` at `/search.html`. If `index.html` or `search.html` is present,
+Flask serves that file at its corresponding URL.
 
 ## Run locally on Windows
 

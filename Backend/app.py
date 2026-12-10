@@ -7,6 +7,7 @@ from flask import Flask, abort, g, send_from_directory
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = PROJECT_DIR / "Frontend"
 DATABASE_DIR = PROJECT_DIR / "Database"
+GUEST_PAGES = {"index.html": "guest_index.html", "search.html": "guest_search.html"}
 
 app = Flask(__name__, static_folder=None)
 
@@ -42,6 +43,8 @@ def frontend_file(filename="index.html"):
     file_type = Path(filename).suffix.lower()
     if file_type not in {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".svg", ".webp", ".ico"}:
         abort(404)
+    if filename in GUEST_PAGES and not (FRONTEND_DIR / filename).is_file():
+        filename = GUEST_PAGES[filename]
     return send_from_directory(FRONTEND_DIR, filename)
 
 
