@@ -118,24 +118,17 @@ Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μο
 
 ![Search User Flow](User_Flows/user_flow%20Search%20v1.png)
 
-## 4. UML Use Case Diagram – Version 2
+
+## 4. UML Use Case Diagram – Version 3
 
 **Status:** Revised draft – For team discussion
 
-### Changes from Version 1
+Η έκδοση v3 αποτελεί αισθητική αναθεώρηση της έκδοσης v2, με βελτιωμένη διάταξη και αναγνωσιμότητα, χωρίς αλλαγές στις περιπτώσεις χρήσης.
 
-- Προσθήκη προβολής λίστας προσωπικών διαδρομών.
-- Προσθήκη επεξεργασίας τίτλου και περιγραφής.
-- Προσθήκη διαγραφής προσωπικής διαδρομής.
-- Καταγραφή περιορισμών ιδιοκτησίας και πρόσβασης.
-- Καταγραφή αποτροπής διπλής προσθήκης τεκμηρίων.
-- Καταγραφή απαίτησης transaction κατά την αναδιάταξη στάσεων.
+![Use Case Diagram v3](UML/Use_Case_Diagram_v3.png)
 
-![Use Case Diagram v2](UML/Use_Case_Diagram_v2%20draft.drawio.png)
-
-[Editable Draw.io file](UML/Use_Case_Diagram_v2%20draft.drawio)
-
-Η αναθεώρηση βασίζεται στις μέχρι στιγμής διαθέσιμες λειτουργικές απαιτήσεις της ομάδας.
+- [Editable Draw.io file – v3](UML/Use_Case_Diagram_v3.drawio)
+- [Previous version – v2](UML/Use_Case_Diagram_v2%20draft.drawio.png)
 
 ## 5. Figma Design
 
