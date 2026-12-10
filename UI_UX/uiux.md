@@ -3,7 +3,7 @@
 
 ## WP2 – T04: Initial Design
 
-**Status:** Work in progress
+**Status:** Initial design completed – Pending team review
 
 ## 1. General User Flow Diagram
 
@@ -54,26 +54,44 @@ Navigation: Αρχική – Αναζήτηση – Σύνδεση.
 
 Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μου – Αποσύνδεση.
 
-![Homepage Logged-in](Mockups/02_homepage_logged_in.png)
+![Homepage Logged-in](Mockups/homepage_logged_in.png)
 
-### 2.5 Search – Mockup Version 1
+### 2.5 Search – Version 1
 
-**Status:** Work in progress
+**Status:** Previous design version
 
-![Search Mockup](Mockups/Search%20mockup%20v1.png)
+Αρχική σχεδιαστική πρόταση της οθόνης αναζήτησης.
 
-#### Proposed functionality
+![Search Version 1](Mockups/Search%20mockup%20v1.png)
+
+### 2.6 Search and Search Results – Guest User
+
+**Status:** Mockup completed
+
+Επικαιροποιημένη οθόνη αναζήτησης και παρουσίασης αποτελεσμάτων για μη συνδεδεμένους χρήστες.
+
+#### Designed functionality
 
 - Επιλογή ευρωπαϊκής πρωτεύουσας.
-- Αναζήτηση με λέξεις-κλειδιά και φίλτρα.
-- Προβολή πολιτιστικών τεκμηρίων από την Europeana.
-- Σελιδοποίηση αποτελεσμάτων (pagination).
+- Αναζήτηση με λέξεις-κλειδιά.
+- Φιλτράρισμα ανά τύπο τεκμηρίου και δικαιώματα χρήσης.
+- Εκκαθάριση φίλτρων.
+- Παρουσίαση αποτελεσμάτων με κάρτες.
+- Προβολή ενδεικτικής εικόνας ή placeholder όταν δεν υπάρχει διαθέσιμη εικόνα.
 - Προβολή λεπτομερειών τεκμηρίου.
-- Διαχείριση καταστάσεων Loading, No Results και Error.
+- Σελιδοποίηση αποτελεσμάτων (pagination).
 
-Το mockup αποτελεί ενδεικτική πρόταση σχεδιασμού και υπόκειται σε αναθεώρηση.
+![Search Guest](Mockups/search_v2.png)
 
-### 2.6 Login
+### 2.7 Search and Search Results – Logged-in User
+
+**Status:** Mockup completed
+
+Οθόνη αναζήτησης συνδεδεμένου χρήστη, με προσαρμοσμένο μενού πλοήγησης και διατήρηση της λειτουργικότητας και της αισθητικής της οθόνης αναζήτησης επισκέπτη.
+
+![Search Logged-in](Mockups/search_logged_in.png)
+
+### 2.8 Login – Guest User
 
 **Status:** Mockup completed
 
@@ -83,15 +101,13 @@ Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μο
 - Πρόσβαση στις λειτουργίες συνδεδεμένου χρήστη μετά την επιτυχή σύνδεση.
 - Διατήρηση του μενού πλοήγησης επισκέπτη πριν από την επιτυχή σύνδεση.
 
-![Login](Mockups/04_login.png)
+![Login](Mockups/login.png)
 
-### 2.7 My Routes
+### 2.9 My Routes – Logged-in User
 
 **Status:** Mockup completed
 
-Οθόνη προβολής προσωπικών πολιτιστικών διαδρομών.
-
-Η συγκεκριμένη οθόνη είναι διαθέσιμη αποκλειστικά σε συνδεδεμένους χρήστες.
+Οθόνη προβολής προσωπικών πολιτιστικών διαδρομών, διαθέσιμη αποκλειστικά σε συνδεδεμένους χρήστες.
 
 #### Proposed functionality
 
@@ -102,22 +118,110 @@ Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μο
 - Διαγραφή προσωπικής διαδρομής.
 - Προσθήκη, αναδιάταξη και αφαίρεση στάσεων (stops).
 
-![My Routes](Mockups/05_my_routes.png)
+![My Routes](Mockups/my_routes.png)
 
-### 2.8 Remaining Mockups
+### 2.10 New Route – Modal
 
-**Status:** Pending
+**Status:** Mockup completed
 
-- Search – Updated version.
-- Search Results.
-- Item Details.
+Παράθυρο δημιουργίας νέας προσωπικής πολιτιστικής διαδρομής.
+
+- Εισαγωγή τίτλου διαδρομής.
+- Εισαγωγή προαιρετικής περιγραφής.
+- Επιλογές δημιουργίας και ακύρωσης.
+- Επισήμανση υποχρεωτικών πεδίων.
+
+![New Route Modal](Mockups/new_route_modal.png)
+
+### 2.11 Item Details – Guest User
+
+**Status:** Mockup completed
+
+Οθόνη προβολής λεπτομερειών πολιτιστικού τεκμηρίου για μη συνδεδεμένους χρήστες.
+
+- Προβολή εικόνας και διαθέσιμων μεταδεδομένων.
+- Πρόσβαση στην πηγή του πολιτιστικού τεκμηρίου.
+- Επιστροφή στα αποτελέσματα αναζήτησης.
+- Προτροπή σύνδεσης για προσθήκη του τεκμηρίου σε προσωπική διαδρομή.
+
+![Item Details Guest](Mockups/item_details_guest.png)
+
+### 2.12 Item Details – Logged-in User
+
+**Status:** Mockup completed
+
+Οθόνη προβολής λεπτομερειών πολιτιστικού τεκμηρίου για συνδεδεμένους χρήστες.
+
+Περιλαμβάνει επιπλέον τη δυνατότητα επιλογής προσθήκης του τεκμηρίου σε προσωπική πολιτιστική διαδρομή.
+
+![Item Details Logged-in](Mockups/item_details_logged_in.png)
+
+### 2.13 Add Item to Route – Modal
+
+**Status:** Mockup completed
+
+Παράθυρο επιλογής προσωπικής διαδρομής στην οποία ο χρήστης επιθυμεί να προσθέσει το επιλεγμένο πολιτιστικό τεκμήριο.
+
+- Προβολή διαθέσιμων προσωπικών διαδρομών.
+- Επιλογή διαδρομής.
+- Επιλογές επιβεβαίωσης και ακύρωσης.
+
+![Add Item to Route Modal](Mockups/add_item_to_route_modal.png)
+
+### 2.14 Search – No Results
+
+**Status:** Mockup completed
+
+Κατάσταση απουσίας αποτελεσμάτων αναζήτησης.
+
+- Ενημερωτικό μήνυμα προς τον χρήστη.
+- Προτροπή τροποποίησης των κριτηρίων αναζήτησης.
+- Δυνατότητα εκκαθάρισης φίλτρων.
+
+![Search No Results](Mockups/search_no_results.png)
+
+### 2.15 My Routes – Empty State
+
+**Status:** Mockup completed
+
+Κατάσταση στην οποία ο συνδεδεμένος χρήστης δεν έχει δημιουργήσει ακόμη προσωπικές πολιτιστικές διαδρομές.
+
+- Ενημερωτικό μήνυμα.
+- Προτροπή δημιουργίας της πρώτης προσωπικής διαδρομής.
+
+![My Routes Empty State](Mockups/my_routes_empty.png)
+
+### 2.16 Error 404 – Page Not Found
+
+**Status:** Mockup completed
+
+Οθόνη ενημέρωσης του χρήστη όταν η ζητούμενη σελίδα δεν είναι διαθέσιμη.
+
+Παρέχεται δυνατότητα επιστροφής στην αρχική σελίδα.
+
+![Error 404](Mockups/error_404.png)
+
+### 2.17 Error – Item Unavailable
+
+**Status:** Mockup completed
+
+Οθόνη ενημέρωσης του χρήστη όταν το επιλεγμένο πολιτιστικό τεκμήριο δεν είναι διαθέσιμο.
+
+Παρέχονται επιλογές συνέχισης της πλοήγησης στην εφαρμογή.
+
+![Item Unavailable](Mockups/error_item_unavailable.png)
+
+### Design Scope
+
+Τα mockups αποτελούν σχεδιαστικά πρωτότυπα και δεν συνιστούν λειτουργική υλοποίηση της εφαρμογής.
+
+Τα αποτελέσματα αναζήτησης, οι προσωπικές διαδρομές και τα μεταδεδομένα που εμφανίζονται στις οθόνες είναι ενδεικτικά.
 
 ## 3. Search – User Flow Diagram
 
 **Status:** Draft – For team discussion
 
 ![Search User Flow](User_Flows/user_flow%20Search%20v1.png)
-
 
 ## 4. UML Use Case Diagram – Version 3
 
@@ -134,15 +238,58 @@ Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μο
 
 [View Figma Design](https://www.figma.com/design/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=1-2)
 
-## 6. Interactive Prototype
+Το αρχείο Figma περιλαμβάνει τις οθόνες σχεδιασμού και τις διαδραστικές συνδέσεις μεταξύ τους.
 
-**Status:** Partially implemented
+## 6. Interactive Prototypes
 
-[View Interactive Prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-Homepage?node-id=1-2&starting-point-node-id=1%3A2)
+**Status:** Initial interactive flows completed
 
-Η μετάβαση από την αρχική σελίδα στην οθόνη αναζήτησης έχει υλοποιηθεί στο αρχικό πρωτότυπο.
+Για την παρουσίαση και την αρχική αξιολόγηση της εμπειρίας χρήστη δημιουργήθηκαν τρεις αντιπροσωπευτικές διαδραστικές ροές στο Figma.
 
-Η ολοκλήρωση και η επικαιροποίηση των διαδραστικών ροών εκκρεμεί.
+### 6.1 Flow 01 – Search & Explore
+
+**Starting point:** Homepage – Guest User
+
+Σενάριο πλοήγησης μη συνδεδεμένου χρήστη.
+
+Homepage → Search Results → Item Details → Search Results
+
+[Open Interactive Prototype – Search & Explore](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=0-1&p=f&t=DcTOsOIq1HO1Kx1a-0&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A2&show-proto-sidebar=1)
+
+### 6.2 Flow 02 – User Login
+
+**Starting point:** Login – Guest
+
+Σενάριο προσομοίωσης σύνδεσης χρήστη και μετάβασης στο περιβάλλον συνδεδεμένου χρήστη.
+
+Login → Homepage – Logged in → My Routes
+
+[Open Interactive Prototype – User Login](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=0-1&p=f&t=DcTOsOIq1HO1Kx1a-0&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=69%3A2&show-proto-sidebar=1)
+
+### 6.3 Flow 03 – Route Management
+
+**Starting point:** Homepage – Logged in
+
+Σενάριο πρόσβασης στις λειτουργίες διαχείρισης προσωπικών πολιτιστικών διαδρομών.
+
+Ενδεικτικές διαδρομές πλοήγησης:
+
+- Homepage → My Routes → New Route Modal
+- Homepage → Search → Item Details → Add Item to Route Modal
+
+[Open Interactive Prototype – Route Management](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=0-1&p=f&t=DcTOsOIq1HO1Kx1a-0&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=82%3A2&show-proto-sidebar=1)
+
+### 6.4 Initial Prototype Verification
+
+Πραγματοποιήθηκε αρχικός έλεγχος των βασικών διαδραστικών μεταβάσεων από την υπεύθυνη του WP2.
+
+Οι διαδραστικές συνδέσεις των τριών βασικών σεναρίων που ελέγχθηκαν λειτούργησαν σύμφωνα με την προβλεπόμενη πλοήγηση.
+
+Τα prototypes προσομοιώνουν τη συμπεριφορά του περιβάλλοντος χρήστη. Δεν πραγματοποιούν πραγματική σύνδεση χρήστη, ανάκτηση δεδομένων από το Europeana API ή αποθήκευση προσωπικών διαδρομών.
+
+Ο αρχικός έλεγχος των prototypes δεν υποκαθιστά το usability testing ή το Acceptance Testing της εφαρμογής (WP7).
+
+**Access note:** Η πρόσβαση στα interactive prototypes προϋποθέτει τα αντίστοιχα δικαιώματα πρόσβασης στο Figma.
 
 ## 7. Image Credits
 
@@ -185,18 +332,62 @@ Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μο
 
 Οι ενδεικτικές εικόνες εξωφύλλων των προσωπικών διαδρομών δημιουργήθηκαν με χρήση Generative AI για τις ανάγκες του mockup.
 
+### Search Results and Item Details
+
+Οι ενδεικτικές εικόνες πολιτιστικών τεκμηρίων που εμφανίζονται στις οθόνες Search Results και Item Details δημιουργήθηκαν με χρήση Generative AI.
+
+### Empty States and Error Screens
+
+Οι εικονογραφήσεις των ακόλουθων οθονών δημιουργήθηκαν με χρήση Generative AI:
+
+- Search – No Results
+- My Routes – Empty State
+- Error – Item Unavailable
+
+### AI-generated Visual Content – Disclaimer
+
 Οι εικόνες που δημιουργήθηκαν με AI χρησιμοποιούνται αποκλειστικά ως ενδεικτικό οπτικό υλικό σχεδιασμού και δεν παρουσιάζονται ως αυθεντικά πολιτιστικά τεκμήρια της Europeana.
 
+Κατά την υλοποίηση της εφαρμογής, τα πραγματικά πολιτιστικά τεκμήρια θα ανακτώνται μέσω του Europeana API, με αξιοποίηση των διαθέσιμων μεταδεδομένων και πληροφοριών δικαιωμάτων χρήσης.
+
 ## 8. Design Progress
+
+### Completed – Initial Design
 
 - [x] General User Flow Diagram
 - [x] Homepage – Guest User
 - [x] Homepage – Logged-in User
+- [x] Search and Search Results – Guest User
+- [x] Search and Search Results – Logged-in User
 - [x] Login
 - [x] My Routes
-- [x] Search User Flow Diagram
-- [x] UML Use Case Diagram – Version 2
-- [ ] Search – Updated version
-- [ ] Search Results
-- [ ] Item Details
-- [ ] Interactive Prototype – Updated user flows
+- [x] New Route Modal
+- [x] Item Details – Guest User
+- [x] Item Details – Logged-in User
+- [x] Add Item to Route Modal
+- [x] Search – No Results
+- [x] My Routes – Empty State
+- [x] Error 404
+- [x] Error – Item Unavailable
+- [x] Search User Flow Diagram – Draft
+- [x] UML Use Case Diagram – Version 3 Draft
+- [x] Interactive Prototype – Search & Explore
+- [x] Interactive Prototype – User Login
+- [x] Interactive Prototype – Route Management
+- [x] Initial Prototype Verification
+- [x] Image Credits Documentation
+
+### Pending – Review and Further Design
+
+- [ ] Team review and feedback
+- [ ] Review of consistency with final functional requirements
+- [ ] Loading state design
+- [ ] Usability testing
+- [ ] Review of accessibility requirements
+- [ ] Further design refinements, if required
+
+## 9. Related Documentation
+
+[CultureTrip Europe – Project Wiki](https://github.com/iee-ihu-gr-coursem102/Culture_Trip_in_Europe/wiki)
+
+Η αναλυτική παρουσίαση των σχεδιαστικών αποφάσεων και της εμπειρίας χρήστη καταγράφεται στο Project Wiki.
