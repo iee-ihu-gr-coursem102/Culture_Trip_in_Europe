@@ -118,6 +118,29 @@ Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μο
 
 ![Login](Mockups/login.png)
 
+
+#### 2.8.1 Login – Version 2
+
+Αναθεωρημένη έκδοση της οθόνης σύνδεσης, με προσθήκη συνδέσμου μετάβασης στην εγγραφή νέου χρήστη.
+
+![Login v2](Mockups/login_v2.png)
+
+#### 2.8.2 Register – Guest User
+
+**Status:** Mockup completed
+
+Οθόνη εγγραφής νέου χρήστη σύμφωνα με τις FR-03 και FR-07.
+
+- Εισαγωγή email και κωδικού πρόσβασης.
+- Επιβεβαίωση κωδικού πρόσβασης.
+- Δυνατότητα επιστροφής στην οθόνη σύνδεσης.
+- Διατήρηση του μενού πλοήγησης επισκέπτη.
+
+![Register](Mockups/register.png)
+
+Οι δύο οθόνες συνδέονται αμφίδρομα στο interactive prototype «02 – User Login».
+
+
 ### 2.9 My Routes – Logged-in User
 
 **Status:** Mockup completed
