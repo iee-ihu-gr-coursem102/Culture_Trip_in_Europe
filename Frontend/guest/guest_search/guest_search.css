@@ -1,0 +1,373 @@
+/* Βασικό Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Γήινα χρώματα */
+:root {
+  --bg-cream: #f6f5f0;
+  --green-dark: #22392e;
+  --green-hover: #172820;
+  --text-muted: #626b66;
+  --surface-white: #ffffff;
+  --border-subtle: #dcded7;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--green-dark);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Πάνω μπάρα (Navbar) */
+.navbar {
+  background-color: var(--green-dark);
+  padding: 18px 0;
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.3px;
+}
+
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+}
+
+.nav-menu a {
+  color: #e6eae7;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+  color: #ffffff;
+}
+
+.nav-menu a.active {
+  color: #d4c59a;
+  font-weight: 600;
+}
+
+/* Κουμπί */
+.btn-primary {
+  display: inline-block;
+  background-color: var(--green-dark);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--green-hover);
+}
+
+/* Σελίδα Αναζήτησης */
+.search-page {
+  padding: 40px 0 80px;
+}
+
+.search-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.search-bar {
+  display: flex;
+  gap: 14px;
+  margin: 24px 0 36px;
+}
+
+.search-bar select,
+.search-bar input {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-size: 0.95rem;
+  color: var(--green-dark);
+  outline: none;
+}
+
+.search-bar select {
+  min-width: 190px;
+  cursor: pointer;
+}
+
+.search-bar input {
+  flex: 1;
+}
+
+.search-bar select:focus,
+.search-bar input:focus {
+  border-color: var(--green-dark);
+}
+
+.search-bar button {
+  border: none;
+  cursor: pointer;
+  padding: 13px 32px;
+  font-size: 0.95rem;
+}
+
+/* Διάταξη 2 στηλών */
+.search-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Φίλτρα */
+.filters-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.filters-card h2 {
+  font-size: 1.15rem;
+  margin-bottom: 18px;
+}
+
+.filter-group h3 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green-dark);
+  cursor: pointer;
+}
+
+.filter-divider {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 18px 0;
+}
+
+.filter-group select {
+  width: 100%;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Αποτελέσματα */
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.results-count {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.sort-control {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.sort-control select {
+  background: transparent;
+  border: none;
+  font-weight: 600;
+  color: var(--green-dark);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.artifact-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.artifact-placeholder {
+  height: 125px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.artifact-placeholder.sand {
+  background-color: #cfc5b4;
+}
+
+.artifact-placeholder.sage {
+  background-color: #b8c1b6;
+}
+
+.artifact-card h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.artifact-card p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.btn-card {
+  margin-top: auto;
+  width: 100%;
+  background-color: transparent;
+  border: 1px solid var(--green-dark);
+  color: var(--green-dark);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-card:hover {
+  background-color: var(--green-dark);
+  color: #ffffff;
+}
+
+/* Σελιδοποίηση */
+.pagination-wrapper {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.page-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--green-dark);
+  background-color: var(--surface-white);
+  color: var(--green-dark);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.page-btn:hover,
+.page-btn.active {
+  background-color: var(--green-dark);
+  color: #ffffff;
+}
+
+.page-dots {
+  padding: 0 4px;
+  color: var(--text-muted);
+}
+
+.pagination-info {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 24px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .search-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+}
