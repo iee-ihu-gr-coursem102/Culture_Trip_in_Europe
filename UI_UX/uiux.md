@@ -211,6 +211,26 @@ Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μο
 
 ![Item Unavailable](Mockups/error_item_unavailable.png)
 
+
+### 2.18 Route Details – Manage Stops
+
+Η οθόνη παρουσιάζει τις λεπτομέρειες μιας προσωπικής πολιτιστικής διαδρομής και τις δυνατότητες διαχείρισης των αποθηκευμένων στάσεων.
+
+Περιλαμβάνει:
+
+- Προβολή τίτλου και περιγραφής διαδρομής.
+- Αριθμημένη λίστα πολιτιστικών τεκμηρίων.
+- Αναδιάταξη στάσεων με κουμπιά μετακίνησης πάνω και κάτω.
+- Αφαίρεση στάσεων.
+- Επεξεργασία στοιχείων διαδρομής.
+- Αποθήκευση ή ακύρωση αλλαγών.
+- Επιλογή διαγραφής διαδρομής.
+
+![Route Details – Manage Stops](Mockups/route_details.png)
+
+Η οθόνη έχει ενσωματωθεί στο interactive prototype **03 – Route Management**. Οι ενέργειες διαχείρισης παρουσιάζονται ενδεικτικά στο mockup.
+
+
 ### Design Scope
 
 Τα mockups αποτελούν σχεδιαστικά πρωτότυπα και δεν συνιστούν λειτουργική υλοποίηση της εφαρμογής.
@@ -324,6 +344,12 @@ Login → Homepage – Logged in → My Routes
 - License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Persistent identifier: https://hdl.handle.net/11525/DOI-36490
 
+ 
+Οι εικόνες της αρχικής σελίδας προέρχονται από πραγματικά πολιτιστικά τεκμήρια που διατίθενται μέσω της Europeana και άλλων ψηφιακών πολιτιστικών συλλογών (Nationalmuseum και SearchCulture.gr).
+
+Για τις πηγές, τους δημιουργούς και τις άδειες χρήσης των εικόνων, βλ. ενότητα 7 – Image Credits.
+
+
 ### Login – Illustration
 
 Η εικονογράφηση της οθόνης σύνδεσης δημιουργήθηκε με χρήση Generative AI για τις ανάγκες του UI/UX σχεδιασμού.
@@ -343,6 +369,9 @@ Login → Homepage – Logged in → My Routes
 - Search – No Results
 - My Routes – Empty State
 - Error – Item Unavailable
+  
+- Route Details – Manage Stops (επαναχρησιμοποίηση των AI-generated εικόνων της οθόνης αποτελεσμάτων αναζήτησης).
+
 
 ### AI-generated Visual Content – Disclaimer
 
