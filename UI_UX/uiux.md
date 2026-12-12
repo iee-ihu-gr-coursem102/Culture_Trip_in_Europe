@@ -9,6 +9,21 @@
 
 ![User Flow Diagram](User_Flows/user-flow-diagram-v1.png)
 
+
+### General User Flow – v2
+
+Επικαιροποιημένη έκδοση του γενικού διαγράμματος ροής,
+η οποία αποτυπώνει την εξέλιξη του UI/UX Design μετά
+την ολοκλήρωση των αρχικών mockups και interactive prototypes.
+
+Περιλαμβάνει τη διακριτή πλοήγηση επισκεπτών και
+συνδεδεμένων χρηστών, την εξερεύνηση πολιτιστικών
+τεκμηρίων, τη διαχείριση προσωπικών διαδρομών
+και τις βασικές εναλλακτικές καταστάσεις.
+
+![General User Flow v2](User_Flows/user-flow-diagram-v2.png)
+
+
 ## 2. UI/UX Mockups
 
 ### 2.1 Homepage – Version 1
