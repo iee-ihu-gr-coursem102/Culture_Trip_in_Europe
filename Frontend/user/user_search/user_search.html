@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CultureTrip Europe - Αναζήτηση</title>
+  <link rel="stylesheet" href="user_search.css" />
+  <script src="../dropdown.js"></script>
+</head>
+<body>
+
+  <!-- Πάνω μπάρα πλοήγησης -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../user_index/user_index.html" class="logo">CultureTrip Europe</a>
+
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="../user_index/user_index.html">Αρχική</a></li>
+          <li><a href="user_search.html" class="active">Αναζήτηση</a></li>
+          <li>
+            <div class="dropdown"><!--αλλαγη ωστε να φαινεται ο χρηστης -->>
+                <button onclick="myFunction()" class="dropbtn">User</button>
+                <div id="myDropdown" class="dropdown-content">
+                    <a href="#">Profile</a>
+                    <a href="#">Settings</a>
+                    <a href="#">Logout</a>
+                </div>
+            </div></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="search-page">
+    <div class="container">
+      <!-- Επάνω μέρος: Τίτλος & μπάρα αναζήτησης -->
+      <section class="search-header">
+        <h1>Αναζήτησε πολιτιστικά τεκμήρια</h1>
+        <p class="section-subtitle">Ανακάλυψε την πολιτιστική κληρονομιά των ευρωπαϊκών πρωτευουσών.</p>
+<!-- αλλαγη εκ των υστερων  με βαση τα φιλτρα-->>
+        <form class="search-bar">
+          <select name="city" aria-label="Επιλογή πόλης">
+            <option value="athens" selected>Αθήνα</option>
+            <option value="paris">Παρίσι</option>
+            <option value="rome">Ρώμη</option>
+          </select>
+
+          <input type="text" name="query" placeholder="Παλιές φωτογραφίες" />
+
+          <button type="submit" class="btn-primary">Αναζήτηση</button>
+        </form>
+      </section>
+
+      <!-- Κάτω μέρος: Αριστερά Φίλτρα, Δεξιά Αποτελέσματα -->
+      <div class="search-layout">
+        <!-- Πλευρική στήλη φίλτρων -->
+        <aside class="filters-card">
+          <h2>Φίλτρα</h2>
+
+          <div class="filter-group">
+            <h3>Τύπος τεκμηρίου</h3>
+            <label class="checkbox-label">
+              <input type="checkbox" name="type" value="photos" checked />
+              Φωτογραφίες
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="type" value="art" />
+              Έργα τέχνης
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="type" value="other" />
+              Άλλα τεκμήρια
+            </label>
+          </div>
+
+          <hr class="filter-divider" />
+
+          <div class="filter-group">
+            <h3>Χρονολογία</h3>
+            <select name="period" aria-label="Χρονολογία">
+              <option value="all" selected>Όλες οι περίοδοι</option>
+              <option value="19th">19ος αιώνας</option>
+              <option value="20th">20ός αιώνας</option>
+            </select>
+          </div>
+        </aside>
+
+        <!-- Περιοχή αποτελεσμάτων -->
+        <section class="results-area">
+          <div class="results-header">
+            <p class="results-count">248 αποτελέσματα</p>
+            <div class="sort-control">
+              <label for="sort-select">Ταξινόμηση:</label>
+              <select id="sort-select" name="sort">
+                <option value="relevance" selected>Συνάφεια</option>
+                <option value="oldest">Παλαιότερα</option>
+                <option value="newest">Νεότερα</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Πλέγμα 6 καρτών -->
+          <div class="results-grid">
+            <article class="artifact-card">
+              <div class="artifact-placeholder sand"></div>
+              <h3>Η παλιά Αθήνα</h3>
+              <p>Ιστορική φωτογραφία</p>
+              <button type="button" class="btn-card">+ Στη διαδρομή μου</button>
+            </article>
+
+            <article class="artifact-card">
+              <div class="artifact-placeholder sage"></div>
+              <h3>Άποψη Ακρόπολης</h3>
+              <p>Ιστορική φωτογραφία</p>
+              <button type="button" class="btn-card">+ Στη διαδρομή μου</button>
+            </article>
+
+            <article class="artifact-card">
+              <div class="artifact-placeholder sand"></div>
+              <h3>Πλατεία Συντάγματος</h3>
+              <p>Ιστορική φωτογραφία</p>
+              <button type="button" class="btn-card">+ Στη διαδρομή μου</button>
+            </article>
+
+            <article class="artifact-card">
+              <div class="artifact-placeholder sage"></div>
+              <h3>Ιστορικό κέντρο</h3>
+              <p>Πολιτιστικό τεκμήριο</p>
+              <button type="button" class="btn-card">+ Στη διαδρομή μου</button>
+            </article>
+
+            <article class="artifact-card">
+              <div class="artifact-placeholder sand"></div>
+              <h3>Δρόμοι της Αθήνας</h3>
+              <p>Πολιτιστικό τεκμήριο</p>
+              <button type="button" class="btn-card">+ Στη διαδρομή μου</button>
+            </article>
+
+            <article class="artifact-card">
+              <div class="artifact-placeholder sage"></div>
+              <h3>Αθηναϊκό τοπίο</h3>
+              <p>Πολιτιστικό τεκμήριο</p>
+              <button type="button" class="btn-card">+ Στη διαδρομή μου</button>
+            </article>
+          </div>
+
+          <!-- Σελιδοποίηση -->
+          <div class="pagination-wrapper">
+            <nav class="pagination" aria-label="Σελιδοποίηση αποτελεσμάτων">
+              <button type="button" class="page-btn">&lt;</button>
+              <button type="button" class="page-btn active">1</button>
+              <button type="button" class="page-btn">2</button>
+              <button type="button" class="page-btn">3</button>
+              <span class="page-dots">...</span>
+              <button type="button" class="page-btn">42</button>
+              <button type="button" class="page-btn">&gt;</button>
+            </nav>
+            <p class="pagination-info">Εμφάνιση 1–6 από 248 αποτελέσματα</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CultureTrip Europe</p>
+    </div>
+  </footer>
+
+</body>
+</html>

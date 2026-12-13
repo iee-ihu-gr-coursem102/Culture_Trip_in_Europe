@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CultureTrip Europe - Αρχική</title>
+  <link rel="stylesheet" href="user_index.css" />
+  <script src="../dropdown.js"></script>
+</head>
+<body>
+
+  <!-- Πάνω μπάρα πλοήγησης -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="user_index.html" class="logo">CultureTrip Europe</a>
+
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="user_index.html" class="active">Αρχική</a></li>
+          <li><a href="../user_search/user_search.html">Αναζήτηση</a></li>
+          <li>
+            <div class="dropdown">
+                <button onclick="myFunction()" class="dropbtn">User</button> <!--αλλαγη ωστε να φαινεται ο χρηστης -->>
+                <div id="myDropdown" class="dropdown-content">
+                    <a href="#">Profile</a>
+                    <a href="#">Settings</a>
+                    <a href="#">Logout</a>
+                </div>
+            </div>
+        </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Ενότητα 1: Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>Ανακάλυψε την πολιτιστική κληρονομιά της Ευρώπης</h1>
+        <p>
+          Εξερεύνησε ιστορικές φωτογραφίες, έργα τέχνης και πολιτιστικά τεκμήρια
+          από ευρωπαϊκές πρωτεύουσες. Δημιούργησε τη δική σου πολιτιστική διαδρομή.
+        </p>
+        <a href="../user_search/user_search.html" class="btn-primary">Ξεκίνα την εξερεύνηση</a>
+      </div>
+    </section>
+
+    <!-- Ενότητα 2: Ευρωπαϊκές πρωτεύουσες -->
+    <section class="capitals">
+      <div class="container">
+        <h2>Εξερεύνησε τις ευρωπαϊκές πρωτεύουσες</h2>
+        <p class="section-subtitle">Επίλεξε μια πόλη και ανακάλυψε την πολιτιστική της κληρονομιά.</p>
+<!-- Αλλαγη εκ των υστερων σε φιλτρα  των χωρων -->
+        <div class="capitals-grid">
+          <article class="city-card">
+            <div class="card-placeholder"></div>
+            <h3>Αθήνα</h3>
+            <p>Ελλάδα</p>
+            <a href="../user_search/user_search.html">Εξερεύνησε →</a>
+          </article>
+
+          <article class="city-card">
+            <div class="card-placeholder"></div>
+            <h3>Παρίσι</h3>
+            <p>Γαλλία</p>
+            <a href="../user_search/user_search.html">Εξερεύνησε →</a>
+          </article>
+
+          <article class="city-card">
+            <div class="card-placeholder"></div>
+            <h3>Ρώμη</h3>
+            <p>Ιταλία</p>
+            <a href="../user_search/user_search.html">Εξερεύνησε →</a>
+          </article>
+        </div>
+
+        <div class="center-action">
+          <a href="../user_search/user_search.html" class="btn-outline">Όλες οι πρωτεύουσες</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CultureTrip Europe</p>
+    </div>
+  </footer>
+
+</body>
+</html>
