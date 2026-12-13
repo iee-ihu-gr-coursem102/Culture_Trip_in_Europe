@@ -145,13 +145,13 @@ Culture_Trip_in_Europe/
 <!-- 📸 ΦΩΤΟ 2 (προαιρετική) – Φωτογραφία της ομάδας, π.χ. από τη συνάντηση στη Θεσσαλονίκη. Αποθήκευσέ τη ως docs/images/team.jpg και βγάλε το σχόλιο από την επόμενη γραμμή. -->
 <!-- <p align="center"><img src="docs/images/team.jpg" alt="Η ομάδα" width="600"></p> -->
 
-| Μέλος | GitHub | Ρόλος |
-|---|---|---|
-| Κιοσέ Νικολέτα | [@nkiose](https://github.com/nkiose) | — |
-| Μηνάς Δημήτριος | [@Dimitrovitsm](https://github.com/Dimitrovitsm) | — |
-| Νάθενα Καλλιόπη | [@kallnath1](https://github.com/kallnath1) | — |
-| Τσίμπλινας Αναστάσιος | [@webartcode](https://github.com/webartcode) | — |
-| Τσίνταλης Χρήστος | [@ChristosTsintalis](https://github.com/ChristosTsintalis) | — |
+| Μέλος | GitHub | LinkedIn | Ρόλος |
+|---|---|:---:|---|
+| Κιοσέ Νικολέτα | [@nkiose](https://github.com/nkiose) | [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nikoleta-kiose) | — |
+| Μηνάς Δημήτριος | [@Dimitrovitsm](https://github.com/Dimitrovitsm) | [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dimitrios-minas/) | — |
+| Νάθενα Καλλιόπη | [@kallnath1](https://github.com/kallnath1) | — | — |
+| Τσίμπλινας Αναστάσιος | [@webartcode](https://github.com/webartcode) | [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/tasostsimplinas/) | — |
+| Τσίνταλης Χρήστος | [@ChristosTsintalis](https://github.com/ChristosTsintalis) | — | — |
 <!-- ✏️ Συμπλήρωσε τον ρόλο του καθενός. Οι έξι ρόλοι είναι: Backend & GitHub, Βάση δεδομένων, Frontend HTML/CSS, API & Integration, UI/UX Design, QA & Project Management. -->
 
 ## Χρονοδιάγραμμα
