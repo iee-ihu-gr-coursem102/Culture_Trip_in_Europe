@@ -152,7 +152,7 @@ Culture_Trip_in_Europe/
 | Νάθενα Καλλιόπη | [@kallnath1](https://github.com/kallnath1) | — | UI/UX Designer |
 | Τσίμπλινας Αναστάσιος | [@webartcode](https://github.com/webartcode) | [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/tasostsimplinas/) | Project Manager / QA & Testing |
 | Τσίνταλης Χρήστος | [@ChristosTsintalis](https://github.com/ChristosTsintalis) | — | Database Developer |
-<!-- ✏️ Ο ρόλος Frontend Developer (HTML/CSS) χρειάζεται νέο υπεύθυνο μετά την αποχώρηση ενός μέλους. -->
+<!-- ✏️ Ο ρόλος Frontend Developer (HTML/CSS) χρειάζεται νέο υπεύθυνο μετά τη διακοπή της συμμετοχής ενός μέλους στο μάθημα. -->
 
 ## Χρονοδιάγραμμα
 
