@@ -56,7 +56,7 @@
 
 Navigation: Αρχική – Αναζήτηση – Σύνδεση.
 
-![Homepage Guest](Mockups/01_homepage_guest.png)
+![Homepage Guest](Mockups/homepage_guest_final.png)
 
 ### 2.4 Homepage – Logged-in User
 
