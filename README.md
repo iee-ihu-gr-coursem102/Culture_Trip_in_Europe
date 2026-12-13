@@ -147,12 +147,12 @@ Culture_Trip_in_Europe/
 
 | Μέλος | GitHub | LinkedIn | Ρόλος |
 |---|---|:---:|---|
-| Κιοσέ Νικολέτα | [@nkiose](https://github.com/nkiose) | [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nikoleta-kiose) | — |
-| Μηνάς Δημήτριος | [@Dimitrovitsm](https://github.com/Dimitrovitsm) | [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dimitrios-minas/) | — |
-| Νάθενα Καλλιόπη | [@kallnath1](https://github.com/kallnath1) | — | — |
-| Τσίμπλινας Αναστάσιος | [@webartcode](https://github.com/webartcode) | [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/tasostsimplinas/) | — |
-| Τσίνταλης Χρήστος | [@ChristosTsintalis](https://github.com/ChristosTsintalis) | — | — |
-<!-- ✏️ Συμπλήρωσε τον ρόλο του καθενός. Οι έξι ρόλοι είναι: Backend & GitHub, Βάση δεδομένων, Frontend HTML/CSS, API & Integration, UI/UX Design, QA & Project Management. -->
+| Κιοσέ Νικολέτα | [@nkiose](https://github.com/nkiose) | [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nikoleta-kiose) | API & Integration Developer |
+| Μηνάς Δημήτριος | [@Dimitrovitsm](https://github.com/Dimitrovitsm) | [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dimitrios-minas/) | Backend Developer & GitHub Administrator |
+| Νάθενα Καλλιόπη | [@kallnath1](https://github.com/kallnath1) | — | UI/UX Designer |
+| Τσίμπλινας Αναστάσιος | [@webartcode](https://github.com/webartcode) | [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/tasostsimplinas/) | Project Manager / QA & Testing |
+| Τσίνταλης Χρήστος | [@ChristosTsintalis](https://github.com/ChristosTsintalis) | — | Database Developer |
+<!-- ✏️ Ο ρόλος Frontend Developer (HTML/CSS) χρειάζεται νέο υπεύθυνο μετά την αποχώρηση ενός μέλους. -->
 
 ## Χρονοδιάγραμμα
 
