@@ -2,7 +2,7 @@
 
 ## Συμμετέχοντες
 
-- Κιοσέ Νικολέτα
+- [Κιοσέ Νικολέτα](https://github.com/nkiose)
 - [Μηνάς Δημήτριος](https://github.com/Dimitrovitsm)
 - [Νάθενα Καλλιόπη](https://github.com/kallnath1)
 - Σαραντίδη Μαρία Αγγελική
