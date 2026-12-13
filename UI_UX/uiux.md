@@ -474,3 +474,26 @@ Login → Homepage – Logged in → My Routes
 [CultureTrip Europe – Project Wiki](https://github.com/iee-ihu-gr-coursem102/Culture_Trip_in_Europe/wiki)
 
 Η αναλυτική παρουσίαση των σχεδιαστικών αποφάσεων και της εμπειρίας χρήστη καταγράφεται στο Project Wiki.
+
+## 10. UI/UX Style Guide
+
+**Version:** 1.0  
+**Status:** Initial design completed – Pending team review
+
+Ο οδηγός σχεδιασμού βασίζεται στα υπάρχοντα mockups και
+αποσκοπεί στη διατήρηση της οπτικής συνέπειας κατά την
+υλοποίηση των HTML/CSS οθονών.
+
+Περιλαμβάνει:
+
+- Χρωματική παλέτα (HEX codes).
+- Typography.
+- Buttons και form elements.
+- Navigation για Guest και Logged-in Users.
+- UI components, διαστάσεις και αποστάσεις.
+- Βασικές αρχές προσβασιμότητας.
+
+![UI/UX Style Guide v1](Style_Guide/style_guide_v1.png)
+
+[View Style Guide in Figma](https://www.figma.com/design/WOVGjUjHPCWKhegWkx5O86/01-Homepage?node-id=166-2)
+
