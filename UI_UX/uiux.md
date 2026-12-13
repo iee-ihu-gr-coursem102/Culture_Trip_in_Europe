@@ -96,7 +96,7 @@ Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μο
 - Προβολή λεπτομερειών τεκμηρίου.
 - Σελιδοποίηση αποτελεσμάτων (pagination).
 
-![Search Guest](Mockups/search_v2.png)
+![Search Guest](Mockups/search_v3.png)
 
 ### 2.7 Search and Search Results – Logged-in User
 
@@ -104,7 +104,7 @@ Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μο
 
 Οθόνη αναζήτησης συνδεδεμένου χρήστη, με προσαρμοσμένο μενού πλοήγησης και διατήρηση της λειτουργικότητας και της αισθητικής της οθόνης αναζήτησης επισκέπτη.
 
-![Search Logged-in](Mockups/search_logged_in.png)
+![Search Logged-in](Mockups/search_logged_in_v2.png)
 
 ### 2.8 Login – Guest User
 
@@ -264,7 +264,7 @@ Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μο
 - Αποθήκευση ή ακύρωση αλλαγών.
 - Επιλογή διαγραφής διαδρομής.
 
-![Route Details – Manage Stops](Mockups/route_details.png)
+![Route Details – Manage Stops](Mockups/route_details_v2.png)
 
 Η οθόνη έχει ενσωματωθεί στο interactive prototype **03 – Route Management**. Οι ενέργειες διαχείρισης παρουσιάζονται ενδεικτικά στο mockup.
 
