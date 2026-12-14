@@ -75,20 +75,20 @@ function Get-ServerProcess {
 
 function Stop-ServerProcess($server) {
     & taskkill.exe /PID $server.Id /T /F | Out-Host
-    if ($LASTEXITCODE -ne 0 -and -not $server.HasExited) { throw 'Could not stop Flask.' }
+    if ($LASTEXITCODE -ne 0 -and -not $server.HasExited) { throw 'Could not stop the server.' }
     Remove-Item -LiteralPath $statePath -ErrorAction SilentlyContinue
 }
 
 function Start-Server {
     $frontendPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'Frontend'
-    $homepage = Join-Path $frontendPath 'guest_index.html'
+    $homepage = Join-Path $frontendPath 'index.html'
     if (-not (Test-Path -LiteralPath $homepage -PathType Leaf)) {
         throw "Homepage missing: $homepage"
     }
 
     $server = Get-ServerProcess
     if ($server) {
-        Write-Host "Flask is already running at $siteUrl"
+        Write-Host "The server is already running at $siteUrl"
         return
     }
 
@@ -99,7 +99,7 @@ function Start-Server {
     finally { $listener.Stop() }
 
     New-Item -ItemType Directory -Force -Path $runtimePath | Out-Null
-    $server = Start-Process -FilePath $venvPython -ArgumentList '-m flask --app app run --host 127.0.0.1 --port 5000 --no-reload --no-debugger' `
+    $server = Start-Process -FilePath $venvPython -ArgumentList '-m uvicorn server:app --host 127.0.0.1 --port 5000' `
         -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru `
         -RedirectStandardOutput (Join-Path $runtimePath 'flask.log') -RedirectStandardError $errorLog
     try {
@@ -111,12 +111,12 @@ function Start-Server {
             if ($server.HasExited) { break }
             try {
                 Invoke-WebRequest -Uri $siteUrl -UseBasicParsing -TimeoutSec 1 | Out-Null
-                Write-Host "Flask is running at $siteUrl"
+                Write-Host "The server is running at $siteUrl"
                 return
             }
             catch { Start-Sleep -Milliseconds 250 }
         }
-        throw "Flask did not start. See $errorLog"
+        throw "The server did not start. See $errorLog"
     }
     catch {
         if (-not $server.HasExited) { Stop-ServerProcess $server }
@@ -132,7 +132,7 @@ try {
         'close' {
             $server = Get-ServerProcess
             if ($server) { Stop-ServerProcess $server }
-            else { Write-Host 'Flask is already stopped.' }
+            else { Write-Host 'The server is already stopped.' }
         }
     }
 }

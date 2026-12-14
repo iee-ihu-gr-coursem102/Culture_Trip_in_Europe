@@ -1,2 +1,6 @@
 Flask
 mysql-connector-python>=9.2
+fastapi
+uvicorn
+a2wsgi
+python-dotenv
