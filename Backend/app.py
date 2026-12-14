@@ -38,7 +38,7 @@ def close_db(error):
 
 @app.get("/")
 @app.get("/<path:filename>")
-def frontend_file(filename="guest_index.html"):
+def frontend_file(filename="index.html"):
     file_type = Path(filename).suffix.lower()
     if file_type not in {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".svg", ".webp", ".ico"}:
         abort(404)
