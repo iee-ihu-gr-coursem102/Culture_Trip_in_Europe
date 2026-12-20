@@ -27,6 +27,47 @@ SEARCH_FILTERS = {
 
 FACET_PARAMETER = re.compile(r"f\.[A-Za-z0-9_]+\.facet\.(limit|offset)")
 
+FILTER_DESCRIPTIONS = {
+    "qf": "Repeatable filter, e.g. TYPE:IMAGE or YEAR:[1901 TO 2000].",
+    "reusability": "Reuse rights: open, restricted or permission.",
+    "media": "Require an available media file.",
+    "thumbnail": "Require an available thumbnail.",
+    "landingpage": "Require an available provider landing page.",
+    "colourpalette": "Filter by Europeana colour codes.",
+    "theme": "Thematic collection, e.g. art or photography.",
+    "sort": "Sort expression, e.g. timestamp_created desc.",
+    "profile": "Metadata profile, e.g. rich, facets or portal.",
+    "facet": "Facet field, e.g. TYPE, YEAR or COUNTRY.",
+}
+
+# Generate Swagger inputs from the same supported filter list used by search().
+FILTER_PARAMETERS = [
+    {
+        "name": name,
+        "in": "query",
+        "required": False,
+        "description": FILTER_DESCRIPTIONS.get(name, "Europeana search parameter."),
+        "schema": (
+            {"type": "array", "items": {"type": "string"}}
+            if repeatable
+            else {"type": "boolean" if name in {"media", "thumbnail", "landingpage"} else "string"}
+        ),
+    }
+    for name, repeatable in SEARCH_FILTERS.items()
+]
+
+FILTER_PARAMETERS.extend(
+    {
+        "name": f"f.{field}.facet.{option}",
+        "in": "query",
+        "required": False,
+        "description": f"Facet {option} for {field}.",
+        "schema": {"type": "integer", "minimum": 0, "maximum": 99999},
+    }
+    for field in ("TYPE", "YEAR", "COUNTRY", "LANGUAGE", "DATA_PROVIDER", "RIGHTS", "MIME_TYPE")
+    for option in ("limit", "offset")
+)
+
 
 def remove_credentials(value, key):
     if isinstance(value, dict):
@@ -54,11 +95,11 @@ def remove_credentials(value, key):
     return value
 
 
-@router.get("/search")
+@router.get("/search", openapi_extra={"parameters": FILTER_PARAMETERS})
 def search(
     request: Request,
     q: str = Query(min_length=1, max_length=200),
-    start: int = Query(default=1, ge=1, le=1000),
+    start: int | None = Query(default=None, ge=1, le=1000, description="Defaults to 1. Leave empty when using cursor."),
     rows: int = Query(default=12, ge=0, le=100),
     cursor: str | None = Query(default=None, min_length=1, max_length=4096),
 ):
@@ -70,6 +111,7 @@ def search(
         raise HTTPException(422, "Enter a search term.")
     if cursor is not None and ("start" in request.query_params or rows == 0):
         raise HTTPException(422, "Cursor pagination requires positive rows and no start parameter.")
+    start = start if start is not None else 1
     if cursor is None and start + rows - 1 > 1000:
         raise HTTPException(422, "Search pages must stay within the first 1000 results.")
 
