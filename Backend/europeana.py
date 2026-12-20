@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, quote, quote_plus, urlencode, urlsplit, urlunsplit
 from urllib.request import Request as UpstreamRequest, urlopen
@@ -16,9 +17,15 @@ SEARCH_FILTERS = {
     "reusability": False,
     "media": False,
     "thumbnail": False,
+    "landingpage": False,
+    "colourpalette": True,
     "theme": False,
     "sort": False,
+    "profile": False,
+    "facet": True,
 }
+
+FACET_PARAMETER = re.compile(r"f\.[A-Za-z0-9_]+\.facet\.(limit|offset)")
 
 
 def remove_credentials(value, key):
@@ -52,20 +59,35 @@ def search(
     request: Request,
     q: str = Query(min_length=1, max_length=200),
     start: int = Query(default=1, ge=1, le=1000),
-    rows: int = Query(default=12, ge=1, le=50),
+    rows: int = Query(default=12, ge=0, le=100),
+    cursor: str | None = Query(default=None, min_length=1, max_length=4096),
 ):
-    """Search Europeana, optionally using filters like repeated qf parameters."""
+    """Search Europeana with qf, reusability, media, thumbnail, landingpage,
+    colourpalette, theme, sort, profile, facet and facet limit/offset parameters.
+    Use cursor=* to start cursor pagination.
+    """
     if not q.strip():
         raise HTTPException(422, "Enter a search term.")
-    if start + rows - 1 > 1000:
+    if cursor is not None and ("start" in request.query_params or rows == 0):
+        raise HTTPException(422, "Cursor pagination requires positive rows and no start parameter.")
+    if cursor is None and start + rows - 1 > 1000:
         raise HTTPException(422, "Search pages must stay within the first 1000 results.")
 
-    params = [("query", q.strip()), ("start", str(start)), ("rows", str(rows))]
+    params = [("query", q.strip()), ("rows", str(rows))]
+    if cursor is None:
+        params.append(("start", str(start)))
+    else:
+        params.append(("cursor", cursor))
     for name in request.query_params:
         values = request.query_params.getlist(name)
-        if name in {"q", "start", "rows"}:
+        if name in {"q", "start", "rows", "cursor"}:
             if len(values) != 1:
                 raise HTTPException(422, f"{name} can only be provided once.")
+            continue
+        if FACET_PARAMETER.fullmatch(name):
+            if len(values) != 1 or not re.fullmatch(r"[0-9]{1,5}", values[0]):
+                raise HTTPException(422, f"Invalid value for {name}.")
+            params.append((name, values[0]))
             continue
         if name not in SEARCH_FILTERS:
             raise HTTPException(422, f"Unsupported search parameter: {name}")
@@ -99,7 +121,11 @@ def search(
     if not isinstance(payload, dict) or payload.get("success") is not True:
         raise HTTPException(502, "Europeana returned an invalid response.")
     total = payload.get("totalResults")
-    items = payload.get("items", [] if total == 0 else None)
+    items = payload.get("items", [] if total == 0 or rows == 0 else None)
     if not isinstance(total, int) or not isinstance(items, list):
         raise HTTPException(502, "Europeana returned an invalid response.")
-    return {"items": remove_credentials(items, key), "total": total, "start": start, "rows": rows}
+    result = {"items": items, "total": total, "start": start if cursor is None else None, "rows": rows}
+    for field in ("facets", "breadcrumbs", "nextCursor"):
+        if field in payload:
+            result[field] = payload[field]
+    return remove_credentials(result, key)
