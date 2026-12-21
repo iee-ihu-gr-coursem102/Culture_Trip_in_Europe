@@ -1,0 +1,92 @@
+{
+  "amsterdam": {
+    "city": "Amsterdam",
+    "country": "Netherlands",
+    "labels": { "en": "Amsterdam", "el": "Άμστερνταμ" },
+    "aliases": ["Amsterdam", "Άμστερνταμ"]
+  },
+  "berlin": {
+    "city": "Berlin",
+    "country": "Germany",
+    "labels": { "en": "Berlin", "el": "Βερολίνο" },
+    "aliases": ["Berlin", "Βερολίνο"]
+  },
+  "madrid": {
+    "city": "Madrid",
+    "country": "Spain",
+    "labels": { "en": "Madrid", "el": "Μαδρίτη" },
+    "aliases": ["Madrid", "Μαδρίτη"]
+  },
+  "stockholm": {
+    "city": "Stockholm",
+    "country": "Sweden",
+    "labels": { "en": "Stockholm", "el": "Στοκχόλμη" },
+    "aliases": ["Stockholm", "Στοκχόλμη"]
+  },
+  "london": {
+    "city": "London",
+    "country": "United Kingdom",
+    "labels": { "en": "London", "el": "Λονδίνο" },
+    "aliases": ["London", "Λονδίνο"]
+  },
+  "paris": {
+    "city": "Paris",
+    "country": "France",
+    "labels": { "en": "Paris", "el": "Παρίσι" },
+    "aliases": ["Paris", "Παρίσι"]
+  },
+  "warsaw": {
+    "city": "Warsaw",
+    "country": "Poland",
+    "labels": { "en": "Warsaw", "el": "Βαρσοβία" },
+    "aliases": ["Warsaw", "Warszawa", "Βαρσοβία"]
+  },
+  "brussels": {
+    "city": "Brussels",
+    "country": "Belgium",
+    "labels": { "en": "Brussels", "el": "Βρυξέλλες" },
+    "aliases": ["Brussels", "Bruxelles", "Brussel", "Βρυξέλλες"]
+  },
+  "vienna": {
+    "city": "Vienna",
+    "country": "Austria",
+    "labels": { "en": "Vienna", "el": "Βιέννη" },
+    "aliases": ["Vienna", "Wien", "Βιέννη"]
+  },
+  "rome": {
+    "city": "Rome",
+    "country": "Italy",
+    "labels": { "en": "Rome", "el": "Ρώμη" },
+    "aliases": ["Rome", "Roma", "Ρώμη"]
+  },
+  "prague": {
+    "city": "Prague",
+    "country": "Czech Republic",
+    "labels": { "en": "Prague", "el": "Πράγα" },
+    "aliases": ["Prague", "Praha", "Πράγα"]
+  },
+  "helsinki": {
+    "city": "Helsinki",
+    "country": "Finland",
+    "labels": { "en": "Helsinki", "el": "Ελσίνκι" },
+    "aliases": ["Helsinki", "Helsingfors", "Ελσίνκι"]
+  },
+  "budapest": {
+    "city": "Budapest",
+    "country": "Hungary",
+    "labels": { "en": "Budapest", "el": "Βουδαπέστη" },
+    "aliases": ["Budapest", "Βουδαπέστη"]
+  },
+  "tallinn": {
+    "city": "Tallinn",
+    "country": "Estonia",
+    "labels": { "en": "Tallinn", "el": "Ταλίν" },
+    "aliases": ["Tallinn", "Ταλίν"]
+  },
+  "athens": {
+    "city": "Athens",
+    "country": "Greece",
+    "labels": { "en": "Athens", "el": "Αθήνα" },
+    "aliases": ["Athens", "Athina", "Αθήνα"]
+  }
+}
