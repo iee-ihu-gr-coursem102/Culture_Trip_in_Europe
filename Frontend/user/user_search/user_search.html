@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="el">
 <head>
@@ -20,14 +19,15 @@
           <li><a href="../user_index/user_index.html">Αρχική</a></li>
           <li><a href="user_search.html" class="active">Αναζήτηση</a></li>
           <li>
-            <div class="dropdown"><!--αλλαγη ωστε να φαινεται ο χρηστης -->>
-                <button onclick="myFunction()" class="dropbtn">User</button>
-                <div id="myDropdown" class="dropdown-content">
-                    <a href="#">Profile</a>
-                    <a href="#">Settings</a>
-                    <a href="#">Logout</a>
-                </div>
-            </div></li>
+            <div class="dropdown"><!-- αλλαγή ώστε να φαίνεται ο χρήστης -->
+              <button onclick="myFunction()" class="dropbtn">User</button>
+              <div id="myDropdown" class="dropdown-content">
+                <a href="#">Profile</a>
+                <a href="#">Settings</a>
+                <a href="#">Logout</a>
+              </div>
+            </div>
+          </li>
         </ul>
       </nav>
     </div>
@@ -39,15 +39,14 @@
       <section class="search-header">
         <h1>Αναζήτησε πολιτιστικά τεκμήρια</h1>
         <p class="section-subtitle">Ανακάλυψε την πολιτιστική κληρονομιά των ευρωπαϊκών πρωτευουσών.</p>
-<!-- αλλαγη εκ των υστερων  με βαση τα φιλτρα-->>
-        <form class="search-bar">
-          <select name="city" aria-label="Επιλογή πόλης">
-            <option value="athens" selected>Αθήνα</option>
-            <option value="paris">Παρίσι</option>
-            <option value="rome">Ρώμη</option>
+
+        <!-- Τα options του #filter-city γεμίζουν δυναμικά από το GET /api/search/filters -->
+        <form id="search-form" class="search-bar">
+          <select id="filter-city" name="city" aria-label="Επιλογή πόλης">
+            <option value="" selected>Όλες οι πρωτεύουσες</option>
           </select>
 
-          <input type="text" name="query" placeholder="Παλιές φωτογραφίες" />
+          <input id="search-q" type="text" name="query" placeholder="π.χ. Ακρόπολη, παλιές φωτογραφίες" />
 
           <button type="submit" class="btn-primary">Αναζήτηση</button>
         </form>
@@ -60,104 +59,72 @@
           <h2>Φίλτρα</h2>
 
           <div class="filter-group">
+            <h3>Θεματική</h3>
+            <select id="filter-topic" name="topic" aria-label="Θεματική">
+              <option value="" selected>Όλες οι θεματικές</option>
+            </select>
+          </div>
+
+          <hr class="filter-divider" />
+
+          <div class="filter-group">
             <h3>Τύπος τεκμηρίου</h3>
-            <label class="checkbox-label">
-              <input type="checkbox" name="type" value="photos" checked />
-              Φωτογραφίες
-            </label>
-            <label class="checkbox-label">
-              <input type="checkbox" name="type" value="art" />
-              Έργα τέχνης
-            </label>
-            <label class="checkbox-label">
-              <input type="checkbox" name="type" value="other" />
-              Άλλα τεκμήρια
-            </label>
+            <select id="filter-type" name="type" aria-label="Τύπος τεκμηρίου">
+              <option value="" selected>Όλοι οι τύποι</option>
+            </select>
           </div>
 
           <hr class="filter-divider" />
 
           <div class="filter-group">
             <h3>Χρονολογία</h3>
-            <select name="period" aria-label="Χρονολογία">
-              <option value="all" selected>Όλες οι περίοδοι</option>
-              <option value="19th">19ος αιώνας</option>
-              <option value="20th">20ός αιώνας</option>
+            <select id="filter-period" name="period" aria-label="Χρονολογία">
+              <option value="" selected>Όλες οι περίοδοι</option>
+              <option value="19th">19ος αιώνας (1801–1900)</option>
+              <option value="20th">20ός αιώνας (1901–2000)</option>
             </select>
           </div>
+
+          <hr class="filter-divider" />
+
+          <div class="filter-group">
+            <h3>Δικαιώματα</h3>
+            <label class="checkbox-label">
+              <input id="filter-open-rights" type="checkbox" name="open_rights" />
+              Μόνο ανοιχτά δικαιώματα
+            </label>
+          </div>
+
+          <hr class="filter-divider" />
+
+          <button id="reset-filters" type="button" class="btn-card">Καθαρισμός φίλτρων</button>
         </aside>
 
         <!-- Περιοχή αποτελεσμάτων -->
         <section class="results-area">
           <div class="results-header">
-            <p class="results-count">248 αποτελέσματα</p>
+            <p id="search-status" class="results-count">Επίλεξε φίλτρα ή πάτα Αναζήτηση.</p>
             <div class="sort-control">
               <label for="sort-select">Ταξινόμηση:</label>
               <select id="sort-select" name="sort">
-                <option value="relevance" selected>Συνάφεια</option>
-                <option value="oldest">Παλαιότερα</option>
-                <option value="newest">Νεότερα</option>
+                <option value="" selected>Συνάφεια</option>
+                <option value="timestamp_created desc">Νεότερες καταχωρίσεις</option>
+                <option value="timestamp_created asc">Παλαιότερες καταχωρίσεις</option>
               </select>
             </div>
           </div>
 
-          <!-- Πλέγμα 6 καρτών -->
-          <div class="results-grid">
-            <article class="artifact-card">
-              <div class="artifact-placeholder sand"></div>
-              <h3>Η παλιά Αθήνα</h3>
-              <p>Ιστορική φωτογραφία</p>
-              <button type="button" class="btn-card">+ Στη διαδρομή μου</button>
-            </article>
-
-            <article class="artifact-card">
-              <div class="artifact-placeholder sage"></div>
-              <h3>Άποψη Ακρόπολης</h3>
-              <p>Ιστορική φωτογραφία</p>
-              <button type="button" class="btn-card">+ Στη διαδρομή μου</button>
-            </article>
-
-            <article class="artifact-card">
-              <div class="artifact-placeholder sand"></div>
-              <h3>Πλατεία Συντάγματος</h3>
-              <p>Ιστορική φωτογραφία</p>
-              <button type="button" class="btn-card">+ Στη διαδρομή μου</button>
-            </article>
-
-            <article class="artifact-card">
-              <div class="artifact-placeholder sage"></div>
-              <h3>Ιστορικό κέντρο</h3>
-              <p>Πολιτιστικό τεκμήριο</p>
-              <button type="button" class="btn-card">+ Στη διαδρομή μου</button>
-            </article>
-
-            <article class="artifact-card">
-              <div class="artifact-placeholder sand"></div>
-              <h3>Δρόμοι της Αθήνας</h3>
-              <p>Πολιτιστικό τεκμήριο</p>
-              <button type="button" class="btn-card">+ Στη διαδρομή μου</button>
-            </article>
-
-            <article class="artifact-card">
-              <div class="artifact-placeholder sage"></div>
-              <h3>Αθηναϊκό τοπίο</h3>
-              <p>Πολιτιστικό τεκμήριο</p>
-              <button type="button" class="btn-card">+ Στη διαδρομή μου</button>
-            </article>
-          </div>
+          <!-- Εδώ μπαίνουν δυναμικά οι κάρτες από το user_search.js -->
+          <div id="search-results" class="results-grid"></div>
 
           <!-- Σελιδοποίηση -->
           <div class="pagination-wrapper">
             <nav class="pagination" aria-label="Σελιδοποίηση αποτελεσμάτων">
-              <button type="button" class="page-btn">&lt;</button>
-              <button type="button" class="page-btn active">1</button>
-              <button type="button" class="page-btn">2</button>
-              <button type="button" class="page-btn">3</button>
-              <span class="page-dots">...</span>
-              <button type="button" class="page-btn">42</button>
-              <button type="button" class="page-btn">&gt;</button>
+              <button id="prev-page" type="button" class="page-btn" disabled>&lt;</button>
+              <span id="page-numbers" style="display: contents;"></span>
+              <button id="next-page" type="button" class="page-btn" disabled>&gt;</button>
             </nav>
-            <p class="pagination-info">Εμφάνιση 1–6 από 248 αποτελέσματα</p>
+            <p id="page-info" class="pagination-info"></p>
           </div>
         </section>
       </div>
@@ -170,5 +137,7 @@
     </div>
   </footer>
 
+  <!-- Άλλαξε το src αν το αρχείο JS σου βρίσκεται σε άλλον φάκελο ή λέγεται search.js -->
+  <script src="user_search.js" defer></script>
 </body>
 </html>
