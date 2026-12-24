@@ -23,6 +23,76 @@ const getEl = (id) => document.getElementById(id);
 const first = (v) => (Array.isArray(v) ? v[0] : v) ?? null;
 const isHttp = (u) => typeof u === "string" && /^https?:\/\//.test(u);
 
+// Διαβάζει καθαρό κείμενο από strings, λίστες ή lang-aware objects (παραλείπει URLs & διπλότυπα)
+function extractReadableText(value, preferredLangs = ["el", "en", "def"]) {
+  if (typeof value === "number") return String(value);
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    return trimmed && !/^https?:\/\//i.test(trimmed) ? trimmed : null;
+  }
+  if (Array.isArray(value)) {
+    const parts = value.map((v) => extractReadableText(v, preferredLangs)).filter(Boolean);
+    return parts.length ? [...new Set(parts)].join(", ") : null;
+  }
+  if (value && typeof value === "object") {
+    for (const lang of preferredLangs) {
+      if (value[lang]) {
+        const text = extractReadableText(value[lang], preferredLangs);
+        if (text) return text;
+      }
+    }
+    const parts = Object.values(value)
+      .map((v) => extractReadableText(v, preferredLangs))
+      .filter(Boolean);
+    return parts.length ? [...new Set(parts)].join(", ") : null;
+  }
+  return null;
+}
+
+// Βρίσκει την καλύτερη διαθέσιμη χρονολογία, δίνοντας προτεραιότητα στο zxx για εύρη όπως "1889/1910"
+function formatYear(item) {
+  const direct =
+    extractReadableText(item.year) ||
+    extractReadableText(item.dcDate) ||
+    extractReadableText(item.dctermsCreated) ||
+    extractReadableText(item.dctermsIssued);
+  if (direct) return direct;
+
+  const tsLang = item.edmTimespanLabelLangAware;
+  if (tsLang && typeof tsLang === "object") {
+    const exactDates = extractReadableText(tsLang.zxx, []);
+    const labelDates =
+      extractReadableText(tsLang.el, []) ||
+      extractReadableText(tsLang.en, []) ||
+      extractReadableText(tsLang.def, []);
+
+    if (exactDates && labelDates && exactDates.toLowerCase() !== labelDates.toLowerCase()) {
+      return `${exactDates} (${labelDates})`;
+    }
+    if (exactDates || labelDates) return exactDates || labelDates;
+  }
+
+  // Έσχατη λύση: μόνο αριθμητικές χρονολογίες ή εύρη από το edmTimespanLabel
+  if (Array.isArray(item.edmTimespanLabel)) {
+    const numeric = item.edmTimespanLabel
+      .map((entry) => (typeof entry === "string" ? entry : entry?.def))
+      .filter((v) => typeof v === "string" && /^\d{3,4}(\s*[/-]\s*\d{3,4})?$/.test(v.trim()));
+    if (numeric.length) return [...new Set(numeric.map((v) => v.trim()))].join(", ");
+  }
+
+  return MISSING;
+}
+
+// Συνδυάζει τον γενικό τύπο (π.χ. Εικόνα) με τον ειδικό αν υπάρχει (π.χ. Albumblatt (Papier))
+function formatType(item) {
+  const base = TYPE_LABELS[item.type] || item.type || "";
+  const specific = extractReadableText(item.dcTypeLangAware, ["el", "en", "de", "def"]);
+  if (base && specific && specific.toLowerCase() !== base.toLowerCase()) {
+    return `${base} · ${specific}`;
+  }
+  return base || specific || MISSING;
+}
+
 // Εμφανίζει placeholder αν λείπει ή αποτύχει να φορτώσει η εικόνα
 function showPlaceholder(container, caption) {
   container.innerHTML = "";
@@ -76,20 +146,31 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Συμπλήρωση τίτλου, υπότιτλου και μεταδεδομένων
-  const title = first(item.title) || "Χωρίς τίτλο";
+  const title =
+    String(first(item.title) || "").trim() ||
+    extractReadableText(item.dcTitleLangAware) ||
+    "Χωρίς τίτλο";
   const typeLabel = TYPE_LABELS[item.type] || item.type || "";
-  const provider = first(item.dataProvider) || MISSING;
-  const creator = Array.isArray(item.dcCreator)
-    ? item.dcCreator.map((v) => String(v || "").trim()).filter(Boolean).join(", ")
-    : String(item.dcCreator || "").trim();
-  const place = saved.place || first(item.country) || "";
+  const provider = extractReadableText(item.dataProvider) || first(item.dataProvider) || MISSING;
+  const creator =
+    extractReadableText(item.dcCreatorLangAware) ||
+    extractReadableText(item.dcCreator) ||
+    extractReadableText(item.edmAgentLabelLangAware) ||
+    extractReadableText(item.edmAgentLabel) ||
+    extractReadableText(item.dcContributor);
+  const place =
+    saved.place ||
+    extractReadableText(item.edmPlaceAltLabelLangAware?.el) ||
+    extractReadableText(item.edmPlaceLabelLangAware, ["el", "en", "de", "def"]) ||
+    extractReadableText(item.country) ||
+    "";
 
   document.title = `${title} - CultureTrip Europe`;
   getEl("detail-title").textContent = title;
   getEl("detail-subtitle").textContent = [place, typeLabel].filter(Boolean).join(" · ");
-  getEl("detail-type").textContent = typeLabel || MISSING;
+  getEl("detail-type").textContent = formatType(item);
   getEl("detail-creator").textContent = creator || MISSING;
-  getEl("detail-year").textContent = first(item.year) || first(item.dcDate) || MISSING;
+  getEl("detail-year").textContent = formatYear(item);
   getEl("detail-provider").textContent = provider;
 
   // Δικαιώματα χρήσης (με σύνδεσμο αν είναι http/https URL)

@@ -78,6 +78,8 @@ function buildSearchParams() {
   const params = new URLSearchParams({
     start: String(state.start),
     rows: String(state.rows),
+    // Ζητάμε rich profile ώστε να επιστρέφονται αναλυτικά μεταδεδομένα για τη σελίδα λεπτομερειών
+    profile: "rich",
   });
 
   const q = getEl("search-q")?.value.trim();
