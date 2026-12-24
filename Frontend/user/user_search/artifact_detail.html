@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CultureTrip Europe - Τεκμήριο</title>
+  <link rel="stylesheet" href="user_search.css" />
+  <link rel="stylesheet" href="artifact_detail.css" />
+  <script src="../dropdown.js"></script>
+</head>
+<body>
+  <!-- Πάνω μπάρα πλοήγησης (ίδια με το user_search.html) -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../user_index/user_index.html" class="logo">CultureTrip Europe</a>
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="../user_index/user_index.html">Αρχική</a></li>
+          <li><a href="user_search.html" class="active">Αναζήτηση</a></li>
+          <li>
+            <div class="dropdown">
+              <button onclick="myFunction()" class="dropbtn">User</button>
+              <div id="myDropdown" class="dropdown-content">
+                <a href="#">Profile</a>
+                <a href="#">Settings</a>
+                <a href="#">Logout</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="search-page">
+    <div class="container detail-view">
+      <button id="back-to-results" type="button" class="detail-back-link">
+        &#8249; Επιστροφή στα αποτελέσματα
+      </button>
+
+      <!-- Μήνυμα σφάλματος αν δεν υπάρχουν αποθηκευμένα δεδομένα τεκμηρίου -->
+      <p id="detail-error" class="detail-error" hidden>
+        Δεν βρέθηκαν δεδομένα τεκμηρίου. Επιστρέψτε στα αποτελέσματα και επιλέξτε ξανά.
+      </p>
+
+      <!-- Περιεχόμενο λεπτομερειών (γεμίζει δυναμικά από το artifact_detail.js) -->
+      <div id="detail-content" hidden>
+        <h1 id="detail-title" class="detail-title"></h1>
+        <p id="detail-subtitle" class="detail-subtitle"></p>
+
+        <div class="detail-grid">
+          <!-- Αριστερή στήλη: Εικόνα & λεζάντα πηγής -->
+          <div>
+            <div id="detail-media"></div>
+            <p id="detail-caption" class="detail-caption" hidden></p>
+          </div>
+
+          <!-- Δεξιά στήλη: Μεταδεδομένα & κουμπιά ενέργειας -->
+          <div>
+            <h2 class="detail-info-heading">Πληροφορίες τεκμηρίου</h2>
+            <dl class="detail-meta-list">
+              <dt>Τύπος τεκμηρίου</dt><dd id="detail-type"></dd>
+              <dt>Δημιουργός</dt><dd id="detail-creator"></dd>
+              <dt>Χρονολογία</dt><dd id="detail-year"></dd>
+              <dt>Πάροχος</dt><dd id="detail-provider"></dd>
+              <dt>Δικαιώματα χρήσης</dt><dd id="detail-rights"></dd>
+            </dl>
+
+            <div class="detail-actions">
+              <button id="detail-add-btn" type="button" class="btn-detail-primary">
+                + Προσθήκη σε διαδρομή
+              </button>
+              <a
+                id="detail-europeana-link"
+                class="btn-detail-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                Προβολή στη Europeana
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CultureTrip Europe</p>
+    </div>
+  </footer>
+
+  <script src="artifact_detail.js" defer></script>
+</body>
+</html>
