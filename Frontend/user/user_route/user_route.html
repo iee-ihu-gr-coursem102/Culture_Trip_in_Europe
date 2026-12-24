@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CultureTrip Europe - Οι διαδρομές μου</title>
+  <link rel="stylesheet" href="user_routes.css" />
+  <script src="../dropdown.js"></script>
+</head>
+<body>
+
+  <!-- Πάνω μπάρα πλοήγησης (ίδια με user_index και user_search) -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../user_index/user_index.html" class="logo">CultureTrip Europe</a>
+
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="../user_index/user_index.html">Αρχική</a></li>
+          <li><a href="../user_search/user_search.html">Αναζήτηση</a></li>
+          <li><a href="user_routes.html" class="active">Οι διαδρομές μου</a></li>
+          <li>
+            <div class="dropdown">
+              <button onclick="myFunction()" class="dropbtn">User</button>
+              <div id="myDropdown" class="dropdown-content">
+                <a href="#">Profile</a>
+                <a href="#">Settings</a>
+                <a href="#">Logout</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="routes-page">
+    <div class="container">
+      <section class="routes-header">
+        <h1>Οι διαδρομές μου</h1>
+        <p class="section-subtitle">Δημιούργησε και οργάνωσε τις δικές σου πολιτιστικές διαδρομές.</p>
+      </section>
+
+      <!-- Μήνυμα φόρτωσης ή σφάλματος API -->
+      <p id="routes-status" class="routes-status" role="status" aria-live="polite" hidden></p>
+
+      <!-- Κατάσταση χωρίς διαδρομές (Empty State) -->
+      <section id="routes-empty" class="routes-empty" hidden aria-labelledby="empty-routes-title">
+        <div class="empty-illustration" aria-hidden="true">
+          <!-- Ενσωματωμένο SVG (μπορεί να αντικατασταθεί με <img src="routes_empty.png" alt="" class="empty-map-img" />) -->
+          <svg class="empty-map-svg" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="200" rx="14" fill="#f7f4ec" />
+            <ellipse cx="160" cy="164" rx="100" ry="9" fill="rgba(34, 57, 46, 0.08)" />
+            <g transform="rotate(-4 160 100)">
+              <path d="M74 44L130 34L190 48L246 36V146L190 158L130 144L74 154V44Z" fill="#ece4cb" stroke="#c8bc97" stroke-width="2" stroke-linejoin="round" />
+              <path d="M130 34V144M190 48V158" stroke="#cbbda0" stroke-width="1.5" stroke-dasharray="3 3" />
+              <path d="M98 92C108 78 124 72 138 78C148 82 152 66 168 62C182 58 202 68 214 82C220 90 214 106 202 110C188 114 176 128 164 132C150 136 142 124 134 118C122 110 92 104 98 92Z" fill="#d3d1b0" stroke="#a6a17c" stroke-width="1.2" />
+              <path d="M108 118C126 112 134 94 154 96C174 98 182 76 204 72" stroke="#22392e" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 5" />
+              <circle cx="108" cy="118" r="4" fill="#22392e" />
+              <circle cx="154" cy="96" r="3.5" fill="#9a8b5c" />
+              <circle cx="204" cy="72" r="4" fill="#22392e" />
+              <g transform="translate(102 62)" stroke="#8b7d55" stroke-width="1.3">
+                <circle cx="0" cy="0" r="10" fill="none" />
+                <path d="M0 -13V13M-13 0H13" />
+              </g>
+            </g>
+            <g transform="translate(212 132)">
+              <circle cx="0" cy="0" r="24" fill="#b79c63" stroke="#7d673b" stroke-width="2.5" />
+              <circle cx="0" cy="0" r="18" fill="#f6f1e1" stroke="#8f7847" stroke-width="1.2" />
+              <path d="M0 -12L4 0L0 12L-4 0Z" fill="#22392e" />
+              <path d="M0 -12L4 0L0 0L-4 0Z" fill="#9a523c" />
+              <circle cx="0" cy="0" r="2.2" fill="#7d673b" />
+              <path d="M-4 -26H4" stroke="#7d673b" stroke-width="3" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <h2 id="empty-routes-title">Το πολιτιστικό σου ταξίδι ξεκινά εδώ!</h2>
+        <p class="empty-description">
+          Δεν έχεις δημιουργήσει ακόμη κάποια πολιτιστική διαδρομή.<br />
+          Οργάνωσε τα αγαπημένα σου τεκμήρια στη δική σου διαδρομή.
+        </p>
+
+        <button id="create-first-route-btn" type="button" class="btn-primary">
+          Δημιούργησε την πρώτη σου διαδρομή
+        </button>
+
+        <p id="create-route-notice" class="create-route-notice" hidden></p>
+      </section>
+
+      <!-- Λίστα διαδρομών (γεμίζει δυναμικά όταν ο χρήστης έχει >= 1 διαδρομή) -->
+      <section id="routes-list" class="routes-grid" hidden aria-label="Οι διαδρομές μου"></section>
+
+      <!-- Πληροφοριακό πλαίσιο ιδιωτικότητας -->
+      <aside class="privacy-card">
+        <h3>Ιδιωτικές διαδρομές</h3>
+        <p>Οι διαδρομές είναι προσωπικές: μόνο ο ιδιοκτήτης τους μπορεί να τις δει ή να τις επεξεργαστεί.</p>
+        <p>Μπορείς να προσθέσεις τεκμήρια από τα <a href="../user_search/user_search.html">αποτελέσματα της αναζήτησης</a>.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CultureTrip Europe</p>
+    </div>
+  </footer>
+
+  <script src="user_routes.js" defer></script>
+</body>
+</html>
