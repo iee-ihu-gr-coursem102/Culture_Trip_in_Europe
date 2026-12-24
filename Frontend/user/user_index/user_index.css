@@ -59,7 +59,10 @@ main {
 .nav-menu ul {
   list-style: none;
   display: flex;
-  gap: 32px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 32px;
 }
 
 .nav-menu a {
@@ -232,11 +235,10 @@ main {
   background-color: var(--green-dark);
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   color: white;
-  font-size: 16px;
+  font-size: 0.95rem;
   border: none;
   cursor: pointer;
 }
-
 
 .dropdown {
   position: relative;
@@ -260,6 +262,10 @@ main {
   display: block;
 }
 
-.dropdown a:hover {background-color: #ddd;}
+.dropdown a:hover {
+  background-color: #ddd;
+}
 
-.show {display: block;}
+.show {
+  display: block;
+}
