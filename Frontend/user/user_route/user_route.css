@@ -1,0 +1,306 @@
+/* Βασικό Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Γήινα χρώματα (ίδια παλέτα με τις υπόλοιπες σελίδες) */
+:root {
+  --bg-cream: #f6f5f0;
+  --green-dark: #22392e;
+  --green-hover: #172820;
+  --text-muted: #626b66;
+  --surface-white: #ffffff;
+  --sage-surface: #e6eee8;
+  --border-subtle: #dcded7;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--green-dark);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Πάνω μπάρα (Navbar) */
+.navbar {
+  background-color: var(--green-dark);
+  padding: 18px 0;
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.3px;
+}
+
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 32px;
+}
+
+.nav-menu a {
+  color: #e6eae7;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+  color: #ffffff;
+}
+
+.nav-menu a.active {
+  color: #d4c59a;
+  font-weight: 600;
+}
+
+/* Κουμπί */
+.btn-primary {
+  display: inline-block;
+  background-color: var(--green-dark);
+  color: #ffffff;
+  border: none;
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 14px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--green-hover);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: 3px;
+}
+
+/* Κύρια ενότητα */
+.routes-page {
+  padding: 40px 0 80px;
+}
+
+.routes-header h1 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.routes-status {
+  margin-top: 28px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  color: var(--green-dark);
+  font-size: 0.95rem;
+}
+
+/* Κατάσταση χωρίς διαδρομές (Empty State) */
+.routes-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 16px 48px;
+}
+
+.empty-illustration {
+  width: 100%;
+  max-width: 340px;
+  margin-bottom: 24px;
+}
+
+.empty-map-svg,
+.empty-map-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.routes-empty h2 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: var(--green-dark);
+}
+
+.empty-description {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 480px;
+  margin-bottom: 28px;
+}
+
+.create-route-notice {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Πλέγμα διαδρομών (όταν υπάρξουν αποθηκευμένες διαδρομές) */
+.routes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 32px 0 40px;
+}
+
+.route-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.route-card h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.route-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Πληροφοριακό πλαίσιο ιδιωτικότητας */
+.privacy-card {
+  margin-top: 16px;
+  background-color: var(--sage-surface);
+  border-radius: 10px;
+  padding: 18px 22px;
+}
+
+.privacy-card h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--green-dark);
+}
+
+.privacy-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.privacy-card a {
+  color: var(--green-dark);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 24px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .routes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .routes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dropdown */
+.dropbtn {
+  background-color: var(--green-dark);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: white;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  overflow: auto;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown a:hover {
+  background-color: #ddd;
+}
+
+.show {
+  display: block;
+}
