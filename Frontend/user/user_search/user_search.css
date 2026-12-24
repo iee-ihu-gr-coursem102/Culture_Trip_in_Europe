@@ -266,6 +266,12 @@ main {
   flex-direction: column;
   min-width: 0;
   overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.artifact-card:hover {
+  border-color: var(--green-dark);
 }
 
 .artifact-image,
@@ -292,6 +298,22 @@ main {
   font-size: 0.98rem;
   font-weight: 700;
   margin-bottom: 2px;
+}
+
+.artifact-title-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.artifact-title-btn:hover {
+  text-decoration: underline;
 }
 
 .artifact-card p {
@@ -337,6 +359,7 @@ main {
   margin-top: 10px;
 }
 
+.artifact-title-btn:focus-visible,
 .artifact-link:focus-visible,
 .btn-card:focus-visible {
   outline: 2px solid var(--green-dark);
@@ -431,8 +454,8 @@ main {
     align-items: flex-start;
   }
 }
-/*dropdown*/
 
+/*dropdown*/
 .dropbtn {
   background-color: var(--green-dark);
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -441,7 +464,6 @@ main {
   border: none;
   cursor: pointer;
 }
-
 
 .dropdown {
   position: relative;
@@ -465,6 +487,10 @@ main {
   display: block;
 }
 
-.dropdown a:hover {background-color: #ddd;}
+.dropdown a:hover {
+  background-color: #ddd;
+}
 
-.show {display: block;}
+.show {
+  display: block;
+}

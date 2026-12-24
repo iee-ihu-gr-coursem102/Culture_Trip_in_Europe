@@ -107,6 +107,22 @@ function createPlaceholder(index) {
   return box;
 }
 
+// Αποθηκεύει το επιλεγμένο τεκμήριο στο sessionStorage και ανοίγει το artifact_detail.html
+function openDetail(item) {
+  const citySelect = getEl("filter-city");
+  const place = citySelect?.value
+    ? citySelect.options[citySelect.selectedIndex]?.textContent?.trim() || ""
+    : "";
+
+  try {
+    sessionStorage.setItem("selectedArtifact", JSON.stringify({ item, place }));
+  } catch {
+    // Αν δεν επιτρέπεται εγγραφή στο sessionStorage, προχωράμε χωρίς crash
+  }
+
+  window.location.href = `artifact_detail.html?id=${encodeURIComponent(item.id || "")}`;
+}
+
 // 3. Δημιουργεί κάρτα με τη δομή .artifact-card της HTML σου
 function createResultCard(item, index) {
   const card = document.createElement("article");
@@ -129,8 +145,13 @@ function createResultCard(item, index) {
     card.appendChild(createPlaceholder(index));
   }
 
+  // Κουμπί στον τίτλο ώστε η κάρτα να ανοίγει και με πληκτρολόγιο (Tab + Enter)
   const title = document.createElement("h3");
-  title.textContent = titleText;
+  const titleBtn = document.createElement("button");
+  titleBtn.type = "button";
+  titleBtn.className = "artifact-title-btn";
+  titleBtn.textContent = titleText;
+  title.appendChild(titleBtn);
 
   const meta = document.createElement("p");
   meta.textContent = [providerText, yearText, item.type].filter(Boolean).join(" · ");
@@ -155,6 +176,12 @@ function createResultCard(item, index) {
   if (item.id) addBtn.dataset.itemId = item.id;
   addBtn.dataset.itemTitle = titleText;
   card.appendChild(addBtn);
+
+  // Κλικ οπουδήποτε στην κάρτα (εκτός εξωτερικού link / κουμπιού διαδρομής) ανοίγει τις λεπτομέρειες
+  card.addEventListener("click", (event) => {
+    if (event.target.closest("a, .btn-card")) return;
+    openDetail(item);
+  });
 
   return card;
 }
