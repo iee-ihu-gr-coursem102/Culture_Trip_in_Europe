@@ -7,10 +7,20 @@
 
 ## 1. General User Flow Diagram
 
-![User Flow Diagram](User_Flows/user-flow-diagram-v1.png)
+### General User Flow – v3 (Proposed Extensions)
 
+**Status:** Proposed extensions – For team discussion
 
-### General User Flow – v2
+Επικαιροποίηση του γενικού διαγράμματος ροής με την
+προσθήκη των λειτουργιών Discover, Favourites,
+Personal Notes και του ρόλου Administrator
+για τη διαχείριση χρηστών.
+
+![General User Flow v3](User_Flows/General_User_Flow_v3.png)
+
+- [Editable Draw.io file – v3](User_Flows/General_User_Flow_v3.drawio)
+
+### General User Flow – v2 (MVP Baseline)
 
 Επικαιροποιημένη έκδοση του γενικού διαγράμματος ροής,
 η οποία αποτυπώνει την εξέλιξη του UI/UX Design μετά
@@ -22,6 +32,11 @@
 και τις βασικές εναλλακτικές καταστάσεις.
 
 ![General User Flow v2](User_Flows/user-flow-diagram-v2.png)
+
+### General User Flow – v1 (Initial Version)
+
+![User Flow Diagram](User_Flows/user-flow-diagram-v1.png)
+
 
 
 ## 2. UI/UX Mockups
@@ -281,12 +296,24 @@ Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μο
 
 ![Search User Flow](User_Flows/user_flow%20Search%20v1.png)
 
-## 4. UML Use Case Diagram – Version 3
+## 4. UML Use Case Diagram 
 
 **Status:** Revised draft – For team discussion
 
+### UML Use Case Diagram – Version 5
 
-### Use Case Diagram – Version 4 (Current Version)
+**Status:** Proposed extensions – For team discussion
+
+Η έκδοση v5 διατηρεί τις προηγούμενες περιπτώσεις χρήσης
+και ενσωματώνει τις προτεινόμενες λειτουργίες Discover,
+Favourites, Personal Notes και τον ρόλο Administrator
+για τη διαχείριση χρηστών.
+
+![Use Case Diagram v5](UML/Use_Case_Diagram_v5.png)
+
+- [Editable Draw.io file – v5](UML/Use_Case_Diagram_v5.drawio)
+  
+### Use Case Diagram – Version 4 (MVP Baseline)
 
 Η έκδοση v4 προέκυψε μετά από έλεγχο συνέπειας μεταξύ των λειτουργικών απαιτήσεων, του UML και των mockups.
 
