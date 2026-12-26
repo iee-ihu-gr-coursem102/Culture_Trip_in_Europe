@@ -497,3 +497,16 @@ Login → Homepage – Logged in → My Routes
 
 [View Style Guide in Figma](https://www.figma.com/design/WOVGjUjHPCWKhegWkx5O86/01-Homepage?node-id=166-2)
 
+### Style Guide – Version 2
+
+Επικαιροποίηση του Style Guide βάσει του αρχείου
+`user_routes.css` της υλοποίησης του frontend.
+
+- Προσαρμογή χρωματικής παλέτας και τυπογραφίας.
+- Επικαιροποίηση κουμπιών, καρτών και navigation.
+- Καταγραφή responsive layout και breakpoints.
+
+Η προηγούμενη έκδοση διατηρείται για την τεκμηρίωση
+της εξέλιξης του σχεδιασμού.
+
+![UI/UX Style Guide v2](Style_Guide/Style_Guide_v2.png)
