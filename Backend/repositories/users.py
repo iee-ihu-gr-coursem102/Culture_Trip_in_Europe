@@ -29,3 +29,32 @@ class UserRepository:
             raise
         return user_id
     
+    def find_by_email(self, email):
+        """Επιστρέφει τον χρήστη ως dict, ή None αν δεν υπάρχει."""
+        with self._connection.cursor(dictionary=True) as cursor:
+            cursor.execute(
+                "SELECT user_id, email, password_hash, display_name, "
+                "created_at, last_login_at FROM users WHERE email = %s",
+                (email,),
+            )
+            return cursor.fetchone()
+
+    def find_by_id(self, user_id):
+        """Επιστρέφει τον χρήστη ως dict, ή None αν δεν υπάρχει."""
+        with self._connection.cursor(dictionary=True) as cursor:
+            cursor.execute(
+                "SELECT user_id, email, display_name, created_at, last_login_at "
+                "FROM users WHERE user_id = %s",
+                (user_id,),
+            )
+            return cursor.fetchone()
+
+    def record_login(self, user_id):
+        """Σημειώνει την ώρα της τελευταίας σύνδεσης."""
+        with self._connection.cursor() as cursor:
+            cursor.execute(
+                "UPDATE users SET last_login_at = NOW() WHERE user_id = %s",
+                (user_id,),
+            )
+        self._connection.commit()
+
