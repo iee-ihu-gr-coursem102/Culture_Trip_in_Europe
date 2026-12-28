@@ -1,8 +1,9 @@
 // Endpoint του backend που επιστρέφει μόνο τις διαδρομές του συνδεδεμένου χρήστη
 const ROUTES_API_URL = "/api/routes";
 
-// Άλλαξέ το προσωρινά σε true μόνο για να δεις την κενή οθόνη πριν φτιαχτεί το /api/routes στο backend
-const PREVIEW_EMPTY_WITHOUT_BACKEND = false;
+// Όσο δεν υπάρχει ακόμα το /api/routes στο backend, δείχνουμε την κενή οθόνη.
+// Όταν στηθεί το endpoint στο FastAPI, άλλαξέ το σε false.
+const PREVIEW_EMPTY_WITHOUT_BACKEND = true;
 
 const getEl = (id) => document.getElementById(id);
 
@@ -20,7 +21,7 @@ function setView(mode, message = "") {
   }
 }
 
-// Δημιουργία καρτών όταν το backend αρχίσει να επιστρέφει αποθηκευμένες διαδρομές
+// Δημιουργία καρτών όταν το backend επιστρέψει αποθηκευμένες διαδρομές
 function renderRoutesList(routes) {
   const listEl = getEl("routes-list");
   if (!listEl) return;
@@ -59,7 +60,6 @@ async function loadUserRoutes() {
   try {
     const response = await fetch(ROUTES_API_URL, { credentials: "same-origin" });
 
-    // Αν ο χρήστης δεν είναι συνδεδεμένος, δεν εμφανίζουμε το empty state
     if (response.status === 401) {
       setView("error", "Πρέπει να συνδεθείς για να δεις τις προσωπικές σου διαδρομές.");
       return;
@@ -71,7 +71,7 @@ async function loadUserRoutes() {
         const errBody = await response.json();
         if (typeof errBody?.detail === "string") detail = errBody.detail;
       } catch {
-        // Αγνοείται αν το error body δεν είναι JSON
+        // Αγνοείται αν η απάντηση δεν είναι JSON
       }
       throw new Error(detail);
     }
@@ -95,7 +95,6 @@ function initRoutesPage() {
   const notice = getEl("create-route-notice");
 
   createBtn?.addEventListener("click", () => {
-    // Εδώ θα ανοίξει το modal ή η σελίδα δημιουργίας διαδρομής μόλις υλοποιηθεί το POST /api/routes
     if (notice) {
       notice.textContent = "Η φόρμα δημιουργίας διαδρομής θα συνδεθεί με το backend (POST /api/routes).";
       notice.hidden = false;
