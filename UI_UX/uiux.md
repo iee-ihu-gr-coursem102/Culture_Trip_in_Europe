@@ -392,6 +392,17 @@ Login → Homepage – Logged in → My Routes
 
 **Access note:** Η πρόσβαση στα interactive prototypes προϋποθέτει τα αντίστοιχα δικαιώματα πρόσβασης στο Figma.
 
+## Phase 2 – Interactive Prototypes
+
+| Prototype | Figma |
+|---|---|
+| Discover | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=173-2&t=7b6ruZmneVkOMX6g-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=173%3A2&show-proto-sidebar=1) |
+| Favourites | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=173-254&t=7b6ruZmneVkOMX6g-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=204%3A2&show-proto-sidebar=1) |
+| Administrator | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=173-1097&t=NgCYomwluGzwBpaD-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=173%3A1097&show-proto-sidebar=1) |
+| Personal Notes | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=173-866&t=1rxyeAxcPaGOgWdH-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2&show-proto-sidebar=1) |
+| First Route Creation | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=204-2&t=kTCt2byawtMhEukK-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=204%3A2&show-proto-sidebar=1) |
+
+
 ## 7. Image Credits
 
 ### Homepage – Hero Image
