@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CultureTrip Europe - Τα αγαπημένα μου</title>
+  <link rel="stylesheet" href="user_favourites.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../user_index/user_index.html" class="logo">CultureTrip Europe</a>
+      <nav class="nav-menu" aria-label="Κύρια πλοήγηση">
+        <ul>
+          <li><a href="../user_index/user_index.html">Αρχική</a></li>
+          <li><a href="../user_search/user_search.html">Αναζήτηση</a></li>
+          <li><a href="user_favourites.html" class="active" aria-current="page">Αγαπημένα</a></li>
+          <li><a href="../user_route/user_route.html">Οι διαδρομές μου</a></li>
+          <!-- TODO: σύνδεση του κουμπιού με τον μηχανισμό αποσύνδεσης. -->
+          <li><button type="button" class="nav-action" disabled>Αποσύνδεση</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="favourites-page">
+    <div class="container">
+      <section class="favourites-header">
+        <h1>Τα αγαπημένα μου</h1>
+        <p class="section-subtitle">Αποθήκευσε τα πολιτιστικά τεκμήρια που θέλεις να εξερευνήσεις ξανά.</p>
+      </section>
+
+      <!--
+        Στατικό UI prototype: χωρίς API ή βάση δεδομένων.
+        Με #empty στο URL προβάλλεται η κενή κατάσταση.
+        Κατά την ενσωμάτωση, το backend θα καθορίζει ποια κατάσταση εμφανίζεται.
+      -->
+      <section id="empty" class="favourites-empty" aria-labelledby="empty-title" tabindex="-1">
+        <h2 id="empty-title">Δεν έχεις προσθέσει αγαπημένα ακόμη</h2>
+        <p>Αναζήτησε πολιτιστικά τεκμήρια και αποθήκευσε όσα σε ενδιαφέρουν.</p>
+        <a href="../user_search/user_search.html" class="btn-primary">Αναζήτηση τεκμηρίων</a>
+      </section>
+
+      <section class="favourites-saved" aria-labelledby="saved-title">
+        <div class="saved-summary">
+          <h2 id="saved-title">1 αποθηκευμένο τεκμήριο</h2>
+        </div>
+
+        <div class="favourites-grid">
+          <!-- Ενδεικτική κάρτα. Στην εφαρμογή, δημιουργείται μία κάρτα ανά αγαπημένο. -->
+          <article class="favourite-card">
+            <img class="item-image" src="../../images/favourite_example_vienna.png"
+                 alt="Ενδεικτική εικονογράφηση ιστορικού δρόμου της Βιέννης" />
+            <div class="card-content">
+              <p class="item-meta">Βιέννη · Ζωγραφική</p>
+              <h3>Περίπατος στην παλιά Βιέννη</h3>
+
+              <div class="card-actions">
+                <!-- TODO: σύνδεση με τη σελίδα λεπτομερειών του πραγματικού τεκμηρίου. -->
+                <button type="button" class="btn-primary" disabled>Προβολή</button>
+                <!-- Η μετάβαση είναι μόνο οπτική προσομοίωση, όχι διαγραφή δεδομένων. -->
+                <a href="#empty" class="btn-danger">Αφαίρεση</a>
+              </div>
+
+              <p class="image-credit">Ενδεικτική εικόνα (AI-generated).</p>
+            </div>
+          </article>
+        </div>
+
+        <a href="../user_search/user_search.html" class="btn-secondary continue-link">
+          Συνέχισε την εξερεύνηση
+        </a>
+      </section>
+    </div>
+  </main>
+
+</body>
+</html>

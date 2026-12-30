@@ -1,0 +1,304 @@
+/* Βασικό reset και παλέτα από το user_routes.css */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-cream: #f9f8f3;
+  --green-dark: #1c362e;
+  --green-btn: #203c32;
+  --green-hover: #162b23;
+  --text-muted: #5c6862;
+  --surface-white: #ffffff;
+  --sage-surface: #e4ece6;
+  --border-subtle: #e0e2da;
+  --danger: #a13e40;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--green-dark);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--green-dark);
+  padding: 16px 0;
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 32px;
+}
+
+.nav-menu a, .nav-action {
+  color: #edf0ee;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 500;
+  text-decoration: none;
+  background: none;
+  border: none;
+}
+
+.nav-menu a:hover {
+  color: #ffffff;
+}
+
+.nav-menu a.active {
+  color: #d0c686;
+  font-weight: 600;
+}
+
+.nav-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Περιεχόμενο σελίδας */
+.favourites-page {
+  padding: 40px 0 60px;
+}
+
+.favourites-header h1 {
+  font-size: 2.15rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.35px;
+  margin-bottom: 4px;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.saved-summary {
+  margin: 28px 0 24px;
+  padding: 12px 16px;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.saved-summary h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Κάρτες αγαπημένων */
+.favourites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.favourite-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 10px;
+}
+
+.item-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.card-content {
+  padding: 12px 4px 4px;
+}
+
+.item-meta {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.favourite-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 4px 0 20px;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card-actions > * {
+  flex: 1 1 100px;
+}
+
+.image-credit {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  margin: 10px 0 0;
+}
+
+/* Κουμπιά */
+.btn-primary, .btn-secondary, .btn-danger {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--green-btn);
+  color: #ffffff;
+}
+
+.btn-primary:not(:disabled):hover {
+  background-color: var(--green-hover);
+}
+
+.btn-primary:disabled {
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  color: var(--green-dark);
+  border-color: var(--border-subtle);
+  background-color: var(--surface-white);
+}
+
+.btn-secondary:hover {
+  background-color: var(--sage-surface);
+}
+
+.btn-danger {
+  color: var(--danger);
+  border-color: var(--danger);
+  background-color: var(--surface-white);
+}
+
+.btn-danger:hover {
+  background-color: #faeeee;
+}
+
+.continue-link {
+  margin-top: 24px;
+}
+
+/* Empty state – εναλλακτική προβολή για το HTML mockup */
+.favourites-empty {
+  display: none;
+  margin-top: 32px;
+  min-height: 340px;
+  padding: 48px 24px;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.favourites-empty h2 {
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.favourites-empty p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.favourites-empty .btn-primary {
+  margin-top: 8px;
+}
+
+/* Μόνο για την οπτική προσομοίωση – δεν αποθηκεύεται κάποια αλλαγή. */
+.favourites-empty:target {
+  display: flex;
+}
+
+.favourites-empty:target + .favourites-saved {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .favourites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .navbar-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav-menu ul {
+    gap: 10px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .favourites-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .favourites-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .favourites-empty {
+    padding: 32px 16px;
+  }
+}
