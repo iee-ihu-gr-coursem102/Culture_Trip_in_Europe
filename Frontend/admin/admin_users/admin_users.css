@@ -1,0 +1,277 @@
+/* Βασικό reset και παλέτα από το user_routes.css */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-cream: #f9f8f3;
+  --green-dark: #1c362e;
+  --green-btn: #203c32;
+  --green-hover: #162b23;
+  --text-muted: #5c6862;
+  --surface-white: #ffffff;
+  --sage-surface: #e4ece6;
+  --border-subtle: #e0e2da;
+  --danger: #a13e40;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--green-dark);
+  background-color: var(--bg-cream);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--green-dark);
+  padding: 16px 0;
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.25px;
+  white-space: nowrap;
+}
+
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 32px;
+}
+
+.nav-menu a, .nav-action {
+  color: #edf0ee;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 500;
+  text-decoration: none;
+  background: none;
+  border: none;
+}
+
+.nav-menu a:hover {
+  color: #ffffff;
+}
+
+.nav-menu a.active {
+  color: #d0c686;
+  font-weight: 600;
+}
+
+.nav-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Κύριο περιεχόμενο – διακριτική εικονογράφηση από το P2 mockup */
+.admin-page {
+  flex: 1;
+  padding: 40px 0 60px;
+  background-image: url("../../images/admin_background.png");
+  background-position: right bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.admin-header h1 {
+  font-size: 2.15rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.35px;
+  margin-bottom: 4px;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+/* Πίνακας λογαριασμών */
+.accounts-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 32px;
+}
+
+.accounts-header h2 {
+  font-size: 1.16rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.accounts-header p {
+  margin-bottom: 16px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 6px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 650px;
+  text-align: left;
+}
+
+th {
+  background-color: var(--sage-surface);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+th, td {
+  padding: 14px 12px;
+}
+
+td {
+  font-size: 0.94rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+th:last-child, td:last-child {
+  text-align: center;
+  width: 25%;
+}
+
+.status-active, .status-inactive {
+  font-weight: 600;
+}
+
+.status-active {
+  color: var(--green-dark);
+}
+
+.status-inactive {
+  color: var(--danger);
+}
+
+/* Κουμπιά ενεργειών – οπτικά στοιχεία, όχι λειτουργικές ενέργειες */
+.btn-danger, .btn-secondary {
+  display: inline-block;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: 6px;
+  background-color: var(--surface-white);
+  min-width: 150px;
+}
+
+.btn-danger {
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.btn-secondary {
+  color: var(--green-dark);
+  border: 1px solid var(--border-subtle);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.admin-note {
+  margin-top: 36px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Status updated – εναλλακτική προβολή του στατικού mockup */
+.state-anchor {
+  height: 0;
+}
+
+.after-update {
+  display: none;
+}
+
+#updated:target ~ .accounts-card .before-update {
+  display: none;
+}
+
+#updated:target ~ .accounts-card .after-update {
+  display: inline-block;
+}
+
+#updated:target ~ .status-message {
+  display: block;
+}
+
+.status-message {
+  margin-top: 24px;
+  font-size: 0.94rem;
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .navbar-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav-menu ul {
+    gap: 10px 20px;
+  }
+
+  .admin-page {
+    padding: 28px 0 44px;
+  }
+
+  .admin-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .accounts-card {
+    padding: 14px;
+  }
+}
