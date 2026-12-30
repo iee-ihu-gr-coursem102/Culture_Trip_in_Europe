@@ -298,7 +298,17 @@ Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μο
 
 ## 4. UML Use Case Diagram 
 
-**Status:** Revised draft – For team discussion
+**Status:** Updated following instructor feedback – Version 6
+
+### UML Use Case Diagram – Version 6 (Layout Revision)
+
+Επικαιροποίηση της διάταξης του διαγράμματος βάσει της ανατροφοδότησης της διδάσκουσας, χωρίς αλλαγές στις περιπτώσεις χρήσης και στις συσχετίσεις της v5.
+
+![Use Case Diagram v6](UML/Use_Case_Diagram_v6.png)
+
+- [Editable Draw.io file – v6](UML/Use_Case_Diagram_v6.drawio)
+
+---
 
 ### UML Use Case Diagram – Version 5
 
