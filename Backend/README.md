@@ -46,6 +46,13 @@ does not change the MySQL account. Share only `.env.example` with teammates.
 Exclude `.mysql/`, `.venv/`, and `.local-server/` when distributing the project.
 The MySQL log is in `Backend/.mysql/mysql.log`.
 
+## Local test account
+
+Each launch creates the test account if its email is missing. In the login page,
+use `test@testmail.com` with password `test`. The launcher preserves an existing
+account, including its password and saved routes. These credentials are for local
+development only.
+
 ## Europeana search endpoint
 
 The frontend calls `GET /api/europeana/search` for searches, filters, and

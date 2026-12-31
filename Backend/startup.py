@@ -11,8 +11,12 @@ import click
 import mysql.connector
 from dotenv import dotenv_values, load_dotenv, set_key
 
-from app import DATABASE_DIR, connect_mysql
+from werkzeug.security import generate_password_hash
+
 import local_mysql
+from app import DATABASE_DIR, connect_mysql
+from repositories.errors import EmailAlreadyExists
+from repositories.users import UserRepository
 
 ENV_FILE = Path(__file__).with_name(".env")
 DATABASE = "culture_trip_in_europe"
@@ -75,6 +79,19 @@ def load_settings():
         raise click.ClickException("Use the generated MYSQL_ADMIN_PASSWORD from Backend/.env.")
 
 
+def ensure_test_user(connection):
+    users = UserRepository(connection)
+    email = "test@testmail.com"
+    if users.find_by_email(email) is not None:
+        return
+    try:
+        users.create(email, generate_password_hash("test"), "Test User")
+    except EmailAlreadyExists:
+        # Another launcher created the account first.
+        return
+    print(f"Created local test account: {email}")
+
+
 def initialize_database():
     # Connect without selecting a database so the first run can create it.
     with connect_mysql(None) as connection, connection.cursor() as cursor:
@@ -96,6 +113,8 @@ def initialize_database():
         elif not TABLES.issubset(existing):
             missing = ", ".join(sorted(TABLES - existing))
             raise click.ClickException(f"Incomplete database. Missing tables: {missing}. Check the migrations.")
+        connection.database = DATABASE
+        ensure_test_user(connection)
         print(f"MySQL database {DATABASE} is ready.")
 
 
