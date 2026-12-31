@@ -1,19 +1,19 @@
-/* Βασικό reset και παλέτα από το user_routes.css */
+/* Βασικό Reset */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* Γήινα χρώματα (κοινά με τις υπόλοιπες οθόνες) */
 :root {
-  --bg-cream: #f9f8f3;
-  --green-dark: #1c362e;
-  --green-btn: #203c32;
-  --green-hover: #162b23;
-  --text-muted: #5c6862;
+  --bg-cream: #f6f5f0;
+  --green-dark: #22392e;
+  --green-hover: #172820;
+  --text-muted: #626b66;
   --surface-white: #ffffff;
-  --sage-surface: #e4ece6;
-  --border-subtle: #e0e2da;
+  --placeholder-stone: #e1e3dc;
+  --border-subtle: #dcded7;
   --danger: #a13e40;
 }
 
@@ -22,20 +22,30 @@ body {
   background-color: var(--bg-cream);
   color: var(--green-dark);
   line-height: 1.5;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .container {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 24px;
 }
 
-/* Navbar */
+/* Πάνω μπάρα (Navbar) */
 .navbar {
   background-color: var(--green-dark);
-  padding: 16px 0;
+  padding: 18px 0;
 }
 
 .navbar-inner {
@@ -47,10 +57,10 @@ body {
 
 .logo {
   color: #ffffff;
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  letter-spacing: -0.25px;
   text-decoration: none;
+  letter-spacing: -0.3px;
   white-space: nowrap;
 }
 
@@ -63,79 +73,126 @@ body {
   gap: 16px 32px;
 }
 
-.nav-menu a, .nav-action {
-  color: #edf0ee;
-  font: inherit;
-  font-size: 0.94rem;
-  font-weight: 500;
+.nav-menu a,
+.nav-action {
+  color: #e6eae7;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: inherit;
   text-decoration: none;
   background: none;
   border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.2s;
 }
 
-.nav-menu a:hover {
+.nav-menu a:hover,
+.nav-action:hover {
   color: #ffffff;
 }
 
 .nav-menu a.active {
-  color: #d0c686;
+  color: #d4c59a;
   font-weight: 600;
 }
 
-.nav-action:disabled {
-  cursor: not-allowed;
-  opacity: 0.85;
-}
-
-a:focus-visible, button:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
 /* Περιεχόμενο σελίδας */
 .favourites-page {
-  padding: 40px 0 60px;
+  padding: 56px 0 80px;
 }
 
 .favourites-header h1 {
-  font-size: 2.15rem;
+  font-size: 2.75rem;
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.35px;
-  margin-bottom: 4px;
+  line-height: 1.15;
+  color: var(--green-dark);
+  margin-bottom: 10px;
 }
 
 .section-subtitle {
   color: var(--text-muted);
-  font-size: 0.96rem;
+  font-size: 0.98rem;
 }
 
-.saved-summary {
-  margin: 28px 0 24px;
-  padding: 12px 16px;
+/* Empty state */
+.favourites-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top: 44px;
+  min-height: 400px;
+  padding: 64px 24px;
   background-color: var(--surface-white);
   border: 1px solid var(--border-subtle);
-  border-radius: 8px;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(34, 57, 46, 0.05);
+  gap: 14px;
+}
+
+.favourites-empty h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.favourites-empty p {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  max-width: 480px;
+}
+
+.favourites-empty .btn-primary {
+  margin-top: 16px;
+  min-width: 245px;
+  padding: 14px 32px;
+}
+
+/* Αποθηκευμένα τεκμήρια */
+.saved-summary {
+  margin: 32px 0 28px;
+  padding: 14px 18px;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(34, 57, 46, 0.05);
 }
 
 .saved-summary h2 {
   font-size: 1rem;
   font-weight: 600;
+  color: var(--green-dark);
 }
 
-/* Κάρτες αγαπημένων */
 .favourites-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 24px;
+  margin-bottom: 40px;
 }
 
 .favourite-card {
+  display: flex;
+  flex-direction: column;
   background-color: var(--surface-white);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  overflow: hidden;
-  padding: 10px;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 12px rgba(34, 57, 46, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.favourite-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(34, 57, 46, 0.1);
 }
 
 .item-image {
@@ -143,56 +200,69 @@ a:focus-visible, button:focus-visible {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 10px;
+  background-color: var(--placeholder-stone);
+  margin-bottom: 16px;
 }
 
 .card-content {
-  padding: 12px 4px 4px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .item-meta {
   color: var(--text-muted);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
 }
 
 .favourite-card h3 {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  margin: 4px 0 20px;
+  color: var(--green-dark);
+  margin-bottom: 18px;
 }
 
 .card-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  margin-top: auto;
 }
 
 .card-actions > * {
   flex: 1 1 100px;
+  padding: 10px 16px;
+  font-size: 0.92rem;
 }
 
 .image-credit {
   color: var(--text-muted);
-  font-size: 0.72rem;
-  margin: 10px 0 0;
+  font-size: 0.75rem;
+  margin-top: 12px;
 }
 
 /* Κουμπιά */
-.btn-primary, .btn-secondary, .btn-danger {
+.btn-primary,
+.btn-secondary,
+.btn-outline,
+.btn-danger {
   display: inline-block;
   text-align: center;
   text-decoration: none;
-  font: inherit;
-  font-size: 0.9rem;
+  font-family: inherit;
+  font-size: 0.95rem;
   font-weight: 600;
-  padding: 10px 18px;
-  border-radius: 6px;
-  border: 1px solid transparent;
+  padding: 13px 28px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
   cursor: pointer;
+  transition: all 0.2s;
 }
 
 .btn-primary {
-  background-color: var(--green-btn);
+  background-color: var(--green-dark);
   color: #ffffff;
 }
 
@@ -202,69 +272,32 @@ a:focus-visible, button:focus-visible {
 
 .btn-primary:disabled {
   cursor: not-allowed;
+  opacity: 0.65;
 }
 
-.btn-secondary {
+.btn-secondary,
+.btn-outline {
+  border-color: var(--green-dark);
   color: var(--green-dark);
-  border-color: var(--border-subtle);
-  background-color: var(--surface-white);
+  background-color: transparent;
+  padding: 12px 32px;
 }
 
-.btn-secondary:hover {
-  background-color: var(--sage-surface);
+.btn-secondary:hover,
+.btn-outline:hover {
+  background-color: var(--green-dark);
+  color: #ffffff;
 }
 
 .btn-danger {
-  color: var(--danger);
   border-color: var(--danger);
-  background-color: var(--surface-white);
+  color: var(--danger);
+  background-color: transparent;
 }
 
 .btn-danger:hover {
-  background-color: #faeeee;
-}
-
-.continue-link {
-  margin-top: 24px;
-}
-
-/* Empty state – εναλλακτική προβολή για το HTML mockup */
-.favourites-empty {
-  display: none;
-  margin-top: 32px;
-  min-height: 340px;
-  padding: 48px 24px;
-  background-color: var(--surface-white);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  text-align: center;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-}
-
-.favourites-empty h2 {
-  font-size: 1.55rem;
-  font-weight: 800;
-}
-
-.favourites-empty p {
-  color: var(--text-muted);
-  font-size: 0.96rem;
-}
-
-.favourites-empty .btn-primary {
-  margin-top: 8px;
-}
-
-/* Μόνο για την οπτική προσομοίωση – δεν αποθηκεύεται κάποια αλλαγή. */
-.favourites-empty:target {
-  display: flex;
-}
-
-.favourites-empty:target + .favourites-saved {
-  display: none;
+  background-color: var(--danger);
+  color: #ffffff;
 }
 
 /* Responsive */
@@ -275,30 +308,30 @@ a:focus-visible, button:focus-visible {
 }
 
 @media (max-width: 768px) {
-  .container {
-    padding: 0 20px;
-  }
-
   .navbar-inner {
     flex-direction: column;
     gap: 12px;
   }
 
-  .nav-menu ul {
-    gap: 10px 20px;
-  }
-}
-
-@media (max-width: 600px) {
-  .favourites-grid {
-    grid-template-columns: 1fr;
+  .favourites-page {
+    padding: 40px 0 64px;
   }
 
   .favourites-header h1 {
-    font-size: 1.8rem;
+    font-size: 2rem;
   }
 
   .favourites-empty {
-    padding: 32px 16px;
+    min-height: 320px;
+    margin-top: 32px;
+    padding: 40px 20px;
+  }
+
+  .favourites-empty h2 {
+    font-size: 1.4rem;
+  }
+
+  .favourites-grid {
+    grid-template-columns: 1fr;
   }
 }
