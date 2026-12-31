@@ -147,6 +147,12 @@ main {
   max-width: 400px;
 }
 
+.login-error {
+  color: #962e2e;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
 .login-form .form-group {
   margin-bottom: 20px;
 }

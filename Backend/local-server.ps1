@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory = $true)]
     [ValidateSet('setup', 'start', 'close')]
-    [string]$Action
+    [string]$Action,
+    [switch]$OpenBrowser
 )
 
 $ErrorActionPreference = 'Stop'
@@ -10,7 +11,7 @@ $venvPython = Join-Path $venvPath 'Scripts\python.exe'
 $runtimePath = Join-Path $PSScriptRoot '.local-server'
 $statePath = Join-Path $runtimePath 'process.json'
 $errorLog = Join-Path $runtimePath 'flask.err.log'
-$siteUrl = 'http://127.0.0.1:5000/'
+$webPort = 5000
 
 function Find-Python312 {
     $ErrorActionPreference = 'Continue'
@@ -79,6 +80,13 @@ function Stop-ServerProcess($server) {
     Remove-Item -LiteralPath $statePath -ErrorAction SilentlyContinue
 }
 
+function Stop-MySQL {
+    if (Test-Path -LiteralPath (Join-Path $PSScriptRoot '.mysql\mysql.pid')) {
+        & $venvPython (Join-Path $PSScriptRoot 'startup.py') close
+        if ($LASTEXITCODE -ne 0) { throw 'Could not stop the project MySQL instance.' }
+    }
+}
+
 function Start-Server {
     $frontendPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'Frontend'
     $homepage = Join-Path $frontendPath 'index.html'
@@ -88,22 +96,39 @@ function Start-Server {
 
     $server = Get-ServerProcess
     if ($server) {
+        $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+        if ($state.port) { $webPort = [int]$state.port }
+        $siteUrl = "http://127.0.0.1:$webPort/"
         Write-Host "The server is already running at $siteUrl"
+        if ($OpenBrowser) { Start-Process -FilePath $siteUrl }
         return
     }
 
     Initialize-Environment
-    $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 5000)
-    try { $listener.Start() }
-    catch { throw 'Port 5000 is already in use.' }
-    finally { $listener.Stop() }
+    foreach ($webPort in @(5000, 5001)) {
+        $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $webPort)
+        try {
+            $listener.Start()
+            break
+        }
+        catch {
+            if ($webPort -eq 5001) { throw 'Both web ports 5000 and 5001 are in use.' }
+            Write-Host 'Port 5000 is busy. Trying port 5001.'
+        }
+        finally { $listener.Stop() }
+    }
+    $siteUrl = "http://127.0.0.1:$webPort/"
 
-    New-Item -ItemType Directory -Force -Path $runtimePath | Out-Null
-    $server = Start-Process -FilePath $venvPython -ArgumentList '-m uvicorn server:app --host 127.0.0.1 --port 5000' `
+    & $venvPython (Join-Path $PSScriptRoot 'startup.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Startup configuration failed. Check the message above and run start.bat again.' }
+
+    try {
+        New-Item -ItemType Directory -Force -Path $runtimePath | Out-Null
+        $server = Start-Process -FilePath $venvPython -ArgumentList "-m uvicorn server:app --host 127.0.0.1 --port $webPort" `
         -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru `
         -RedirectStandardOutput (Join-Path $runtimePath 'flask.log') -RedirectStandardError $errorLog
-    try {
         @{
+            port = $webPort
             processId = $server.Id
             startedAt = [string]$server.StartTime.ToUniversalTime().Ticks
         } | ConvertTo-Json | Set-Content -LiteralPath $statePath
@@ -112,17 +137,19 @@ function Start-Server {
             try {
                 Invoke-WebRequest -Uri $siteUrl -UseBasicParsing -TimeoutSec 1 | Out-Null
                 Write-Host "The server is running at $siteUrl"
-                return
+                break
             }
             catch { Start-Sleep -Milliseconds 250 }
         }
-        throw "The server did not start. See $errorLog"
+        if ($attempt -ge 20 -or $server.HasExited) { throw "The server did not start. See $errorLog" }
     }
     catch {
-        if (-not $server.HasExited) { Stop-ServerProcess $server }
+        if ($server -and -not $server.HasExited) { Stop-ServerProcess $server }
         else { Remove-Item -LiteralPath $statePath -ErrorAction SilentlyContinue }
+        Stop-MySQL
         throw
     }
+    if ($OpenBrowser) { Start-Process -FilePath $siteUrl }
 }
 
 try {
@@ -132,7 +159,8 @@ try {
         'close' {
             $server = Get-ServerProcess
             if ($server) { Stop-ServerProcess $server }
-            else { Write-Host 'The server is already stopped.' }
+            else { Write-Host 'The web server is already stopped.' }
+            Stop-MySQL
         }
     }
 }

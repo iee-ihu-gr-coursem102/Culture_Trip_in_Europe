@@ -8,7 +8,7 @@ from app import app as flask_app
 from europeana import router as europeana_router
 from europeana_search import router as search_router  # ή: from Backend.europeana_search import router as search_router
 
-load_dotenv(Path(__file__).with_name(".env"))
+load_dotenv(Path(__file__).with_name(".env"), interpolate=False, override=True)
 
 app = FastAPI(title="CultureTrip Europe API")
 

@@ -1,9 +1,5 @@
 @echo off
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\Backend\local-server.ps1" start
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\Backend\local-server.ps1" start -OpenBrowser
 set "result=%errorlevel%"
-if "%result%"=="0" (
-    start "" "http://127.0.0.1:5000/"
-) else (
-    pause
-)
+if not "%result%"=="0" pause
 exit /b %result%
