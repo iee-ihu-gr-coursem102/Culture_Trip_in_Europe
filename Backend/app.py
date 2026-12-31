@@ -3,7 +3,7 @@ import secrets
 from pathlib import Path
 
 import click
-from flask import Flask, abort, g, redirect, render_template, request, send_from_directory, session, url_for
+from flask import Flask, abort, g, jsonify, redirect, request, send_from_directory, session, url_for
 from mysql.connector import Error as MySQLError
 from werkzeug.security import check_password_hash
 
@@ -13,7 +13,7 @@ PROJECT_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = PROJECT_DIR / "Frontend"
 DATABASE_DIR = PROJECT_DIR / "Database"
 
-app = Flask(__name__, static_folder=None, template_folder=FRONTEND_DIR)
+app = Flask(__name__, static_folder=None)
 app.secret_key = secrets.token_bytes(32)
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
 
@@ -46,31 +46,32 @@ def close_db(error):
         connection.close()
 
 
-@app.route("/" + LOGIN_PAGE, methods=["GET", "POST"])
+@app.post("/api/login")
 def login():
-    if request.method == "GET":
-        return render_template(LOGIN_PAGE)
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not all(isinstance(data.get(key), str) for key in ("email", "password")):
+        return jsonify(error="Συμπλήρωσε το email και τον κωδικό πρόσβασης."), 400
 
-    email = request.form.get("email", "").strip()
-    password = request.form.get("password", "")
+    email = data["email"].strip()
+    password = data["password"]
     try:
         users = UserRepository(get_db())
         user = users.find_by_email(email) if email and password else None
         if not user or not check_password_hash(user["password_hash"], password):
-            return render_template(LOGIN_PAGE, error="Λανθασμένο email ή κωδικός πρόσβασης."), 401
+            return jsonify(error="Λανθασμένο email ή κωδικός πρόσβασης."), 401
         users.record_login(user["user_id"])
     except MySQLError:
-        return render_template(LOGIN_PAGE, error="Η σύνδεση δεν είναι διαθέσιμη αυτή τη στιγμή."), 503
+        return jsonify(error="Η σύνδεση δεν είναι διαθέσιμη αυτή τη στιγμή."), 503
 
     session.clear()
     session["user_id"] = user["user_id"]
-    return redirect(url_for("frontend_file", filename=USER_HOME), code=303)
+    return jsonify(redirect=url_for("frontend_file", filename=USER_HOME))
 
 
 @app.post("/logout")
 def logout():
     session.clear()
-    return redirect(url_for("login"), code=303)
+    return redirect(url_for("frontend_file", filename=LOGIN_PAGE), code=303)
 
 
 @app.get("/")
@@ -81,7 +82,7 @@ def frontend_file(filename="index.html"):
         abort(404)
     if file_type == ".html" and filename.lower().startswith("user/"):
         if "user_id" not in session:
-            return redirect(url_for("login"))
+            return redirect(url_for("frontend_file", filename=LOGIN_PAGE))
         response = send_from_directory(FRONTEND_DIR, filename)
         response.cache_control.no_store = True
         return response
