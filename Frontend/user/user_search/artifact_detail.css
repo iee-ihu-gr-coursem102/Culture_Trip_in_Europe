@@ -17,7 +17,7 @@
   font: inherit;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #1e3a32;
+  color: var(--green-dark);
   cursor: pointer;
 }
 
@@ -29,9 +29,9 @@
 .detail-error {
   padding: 1rem 1.25rem;
   border-radius: 8px;
-  background-color: #f4efe6;
-  color: #1e3a32;
-  border: 1px solid #d9d0c1;
+  background-color: var(--surface-white);
+  color: var(--green-dark);
+  border: 1px solid var(--border-subtle);
 }
 
 .detail-title {
@@ -39,13 +39,13 @@
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 800;
   line-height: 1.15;
-  color: #1e3a32;
+  color: var(--green-dark);
 }
 
 .detail-subtitle {
   margin: 0 0 2rem;
   font-size: 1.05rem;
-  color: #5e6661;
+  color: var(--text-muted);
 }
 
 .detail-grid {
@@ -62,32 +62,32 @@
   max-height: 520px;
   object-fit: contain;
   border-radius: 10px;
-  background-color: #efeae0;
+  background-color: var(--placeholder-stone);
 }
 
 .detail-placeholder {
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 10px;
-  background-color: #efeae0;
+  background-color: var(--placeholder-stone);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #5e6661;
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
 .detail-caption {
   margin: 0.6rem 0 0;
   font-size: 0.85rem;
-  color: #666b67;
+  color: var(--text-muted);
 }
 
 .detail-info-heading {
   margin: 0 0 1.25rem;
   font-size: 1.5rem;
   font-weight: 800;
-  color: #1e3a32;
+  color: var(--green-dark);
 }
 
 .detail-meta-list {
@@ -97,19 +97,19 @@
 .detail-meta-list dt {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #1e3a32;
+  color: var(--green-dark);
   margin-bottom: 0.15rem;
 }
 
 .detail-meta-list dd {
   margin: 0 0 1.1rem;
   font-size: 1rem;
-  color: #5e6661;
+  color: var(--text-muted);
   overflow-wrap: anywhere;
 }
 
 .detail-meta-list dd a {
-  color: #1e3a32;
+  color: var(--green-dark);
   text-decoration: underline;
 }
 
@@ -139,23 +139,23 @@
 }
 
 .btn-detail-primary {
-  background-color: #1e3a32;
+  background-color: var(--green-dark);
   color: #ffffff;
-  border: 1px solid #1e3a32;
+  border: 1.5px solid var(--green-dark);
 }
 
 .btn-detail-primary:hover {
-  background-color: #162c25;
+  background-color: var(--green-hover);
 }
 
 .btn-detail-secondary {
-  background-color: #ffffff;
-  color: #1e3a32;
-  border: 1px solid #1e3a32;
+  background-color: var(--surface-white);
+  color: var(--green-dark);
+  border: 1.5px solid var(--green-dark);
 }
 
 .btn-detail-secondary:hover {
-  background-color: #f0f4f2;
+  background-color: var(--bg-cream);
 }
 
 @media (max-width: 860px) {
