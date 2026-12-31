@@ -5,53 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CultureTrip Europe - Τα αγαπημένα μου</title>
   <link rel="stylesheet" href="user_favourites.css" />
+  <script src="../dropdown.js"></script>
   <script src="user_favourites.js" defer></script>
 </head>
 <body>
 
+  <!-- Πάνω μπάρα πλοήγησης -->
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="../user_index/user_index.html" class="logo">CultureTrip Europe</a>
-      <nav class="nav-menu" aria-label="Κύρια πλοήγηση">
+
+      <nav class="nav-menu">
         <ul>
           <li><a href="../user_index/user_index.html">Αρχική</a></li>
           <li><a href="../user_search/user_search.html">Αναζήτηση</a></li>
-          <li><a href="user_favourites.html" class="active" aria-current="page">Αγαπημένα</a></li>
+          <li><a href="user_favourites.html" class="active">Αγαπημένα</a></li>
           <li><a href="../user_route/user_route.html">Οι διαδρομές μου</a></li>
-          <li><button type="button" id="logout-btn" class="nav-action">Αποσύνδεση</button></li>
+          <li>
+            <div class="dropdown">
+              <button onclick="myFunction()" class="dropbtn" id="userBtn">User</button> <!-- αλλαγή ώστε να φαίνεται ο χρήστης -->
+              <div id="myDropdown" class="dropdown-content">
+                <a href="#">Profile</a>
+                <a href="#">Settings</a>
+                <a href="#" id="logoutBtn">Logout</a>
+              </div>
+            </div>
+          </li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main class="favourites-page">
-    <div class="container">
-      <section class="favourites-header">
+  <main>
+    <!-- Ενότητα 1: Τίτλος σελίδας -->
+    <section class="page-header">
+      <div class="container">
         <h1>Τα αγαπημένα μου</h1>
         <p class="section-subtitle">Εδώ θα εμφανίζονται τα τεκμήρια που έχεις αποθηκεύσει.</p>
-      </section>
+      </div>
+    </section>
 
-      <!-- Κενή κατάσταση (εμφανίζεται από προεπιλογή όταν δεν υπάρχουν αγαπημένα) -->
-      <section id="empty" class="favourites-empty" aria-labelledby="empty-title">
-        <h2 id="empty-title">Δεν έχεις προσθέσει αγαπημένα ακόμη</h2>
-        <p>Αναζήτησε πολιτιστικά τεκμήρια και αποθήκευσε όσα σε ενδιαφέρουν.</p>
-        <a href="../user_search/user_search.html" class="btn-primary">Αναζήτηση τεκμηρίων</a>
-      </section>
-
-      <!-- Κατάσταση με αποθηκευμένα τεκμήρια (συμπληρώνεται δυναμικά από το JS) -->
-      <section id="saved" class="favourites-saved" aria-labelledby="saved-title" hidden>
-        <div class="saved-summary">
-          <h2 id="saved-title" aria-live="polite">0 αποθηκευμένα τεκμήρια</h2>
+    <!-- Ενότητα 2: Αγαπημένα τεκμήρια -->
+    <section class="favourites">
+      <div class="container">
+        <!-- Κενή κατάσταση (όταν δεν υπάρχουν αγαπημένα) -->
+        <div id="empty" class="empty-state">
+          <h2>Δεν έχεις προσθέσει αγαπημένα ακόμη</h2>
+          <p>Αναζήτησε πολιτιστικά τεκμήρια και αποθήκευσε όσα σε ενδιαφέρουν.</p>
+          <a href="../user_search/user_search.html" class="btn-primary">Αναζήτηση τεκμηρίων</a>
         </div>
 
-        <div id="favourites-grid" class="favourites-grid"></div>
+        <!-- Αποθηκευμένα τεκμήρια (συμπληρώνεται από το user_favourites.js) -->
+        <div id="saved" hidden>
+          <h2 id="saved-title">0 αποθηκευμένα τεκμήρια</h2>
 
-        <a href="../user_search/user_search.html" class="btn-secondary continue-link">
-          Συνέχισε την εξερεύνηση
-        </a>
-      </section>
-    </div>
+          <div id="favourites-grid" class="favourites-grid"></div>
+
+          <div class="center-action">
+            <a href="../user_search/user_search.html" class="btn-outline">Συνέχισε την εξερεύνηση</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CultureTrip Europe</p>
+    </div>
+  </footer>
 
 </body>
 </html>
