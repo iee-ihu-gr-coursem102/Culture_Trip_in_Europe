@@ -67,9 +67,14 @@ function Initialize-Environment {
 function Get-ServerProcess {
     if (-not (Test-Path -LiteralPath $statePath)) { return }
     $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
-    $server = Get-Process -Id $state.processId -ErrorAction SilentlyContinue
-    if ($server -and [string]$server.StartTime.ToUniversalTime().Ticks -eq $state.startedAt) {
-        return $server
+    if ($state.processId -and $state.startedAt) {
+        $server = Get-Process -Id $state.processId -ErrorAction SilentlyContinue
+        if ($server) {
+            $started = $server.StartTime
+            if ($null -ne $started -and [string]$started.ToUniversalTime().Ticks -eq $state.startedAt) {
+                return $server
+            }
+        }
     }
     Remove-Item -LiteralPath $statePath
 }
@@ -165,6 +170,6 @@ try {
     }
 }
 catch {
-    [Console]::Error.WriteLine($_.Exception.Message)
+    [Console]::Error.WriteLine("local-server.ps1 line $($_.InvocationInfo.ScriptLineNumber): $($_.Exception.Message)")
     exit 1
 }
