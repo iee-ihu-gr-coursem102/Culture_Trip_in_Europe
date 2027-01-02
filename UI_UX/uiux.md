@@ -3,7 +3,7 @@
 
 ## WP2 – T04: Initial Design
 
-**Status:** Initial design completed – Pending team review
+**Status:** Initial Design and Phase 2 UI/UX design deliverables completed.
 
 ## 1. General User Flow Diagram
 
@@ -408,8 +408,8 @@ Login → Homepage – Logged in → My Routes
 |---|---|
 | Discover | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=173-2&t=7b6ruZmneVkOMX6g-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=173%3A2&show-proto-sidebar=1) |
 | Favourites | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=173-254&t=7b6ruZmneVkOMX6g-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=204%3A2&show-proto-sidebar=1) |
-| Administrator | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=173-1097&t=NgCYomwluGzwBpaD-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=173%3A1097&show-proto-sidebar=1) |
-| Personal Notes | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=173-866&t=1rxyeAxcPaGOgWdH-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2&show-proto-sidebar=1) |
+| Administrator | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=173-1097&t=NgCYomwluGzwBpaD-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=173%3A1097&show-proto-sidebar=1)
+| Personal Notes | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-Homepage?node-id=173-758&starting-point-node-id=173%3A758) |
 | First Route Creation | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=204-2&t=kTCt2byawtMhEukK-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=204%3A2&show-proto-sidebar=1) |
 
 
@@ -558,3 +558,36 @@ Login → Homepage – Logged in → My Routes
 της εξέλιξης του σχεδιασμού.
 
 ![UI/UX Style Guide v2](Style_Guide/Style_Guide_v2.png)
+
+
+## 11. Phase 2 – Final Deliverable
+
+### Completed UI/UX Design Activities
+
+- [x] Updated mockups – Phase 2 (23 screens and UI states).
+- [x] Discover, Favourites, Administrator, Personal Notes and First Route design.
+- [x] Five Phase 2 interactive prototypes.
+- [x] UML Use Case Diagram v6 – Instructor feedback revision.
+- [x] Style Guide v2.
+- [x] Frontend UI/UX implementation support.
+- [x] Final deliverable Wiki documentation.
+
+[Phase 2 Mockups](Mockups/P2)
+
+### Frontend Support
+
+Δημιουργήθηκαν στατικά HTML/CSS templates βάσει των mockups του Phase 2, για την υποστήριξη της υλοποίησης του frontend.
+
+- [Favourites – HTML/CSS template](../Frontend/user/user_favourites)
+- [Administrator – HTML/CSS template](../Frontend/admin/admin_users)
+- [Image assets](../Frontend/images)
+
+Οι εικόνες `favourite_example_vienna.png` και `admin_background.png` δημιουργήθηκαν με Generative AI ως ενδεικτικό οπτικό υλικό.
+
+Τα templates αποτελούν υποστήριξη του frontend και δεν συνιστούν ολοκληρωμένη λειτουργική υλοποίηση ή Acceptance Testing.
+
+### Final Deliverable Documentation
+
+Η αναλυτική παρουσίαση των επικαιροποιημένων mockups, prototypes και σχεδιαστικών αποφάσεων βρίσκεται στο Wiki:
+
+[WP2 – UI/UX Design – Τελικό παραδοτέο](https://github.com/iee-ihu-gr-coursem102/Culture_Trip_in_Europe/wiki/WP2-%E2%80%90-UI%E2%80%90UX-Design-%E2%80%90-%CE%A4%CE%B5%CE%BB%CE%B9%CE%BA%CF%8C-%CF%80%CE%B1%CF%81%CE%B1%CE%B4%CE%BF%CF%84%CE%AD%CE%BF)
