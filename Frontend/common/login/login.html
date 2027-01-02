@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CultureTrip Europe - Σύνδεση</title>
   <link rel="stylesheet" href="login.css" />
+  <script src="login.js" defer></script>
 </head>
 <body>
 
@@ -41,13 +42,15 @@
             Συνδέσου στον λογαριασμό σου για να διαχειριστείς τις πολιτιστικές διαδρομές σου.
           </p>
 
-          <form class="login-form" action="#" method="post">
+          <div class="login-form">
+            <p class="login-error" role="alert" hidden></p>
             <div class="form-group">
               <label for="email">Email</label>
               <input
                 type="email"
                 id="email"
                 name="email"
+                autocomplete="username"
                 placeholder="example@email.com"
                 required
               />
@@ -59,13 +62,18 @@
                 type="password"
                 id="password"
                 name="password"
+                autocomplete="current-password"
                 placeholder="•••••••••"
                 required
               />
             </div>
 
-            <button type="submit" class="btn-primary btn-login">Σύνδεση</button>
-          </form>
+            <button type="button" class="btn-primary btn-login">Σύνδεση</button>
+
+            <p class="auth-switch">
+              Δεν έχεις λογαριασμό; <a href="../register/register.html">Δημιούργησε έναν</a>
+            </p>
+          </div>
         </section>
       </div>
     </div>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CultureTrip Europe - Δημιουργία λογαριασμού</title>
+  <link rel="stylesheet" href="register.css" />
+  <script src="register.js" defer></script>
+</head>
+<body>
+
+  <!-- Πάνω μπάρα πλοήγησης -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../../index.html" class="logo">CultureTrip Europe</a>
+
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="../../index.html">Αρχική</a></li>
+          <li><a href="../../guest/guest_search/guest_search.html">Αναζήτηση</a></li>
+          <li><a href="../login/login.html">Σύνδεση</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="register-page">
+    <div class="container">
+      <div class="register-layout">
+        <!-- Αριστερά: Εικόνα ευρωπαϊκών μνημείων -->
+        <div class="register-image-wrapper">
+          <img
+            src="../../images/login-europe.jpg"
+            alt="Ευρωπαϊκά μνημεία: Παρθενώνας, Πύργος του Άιφελ και Κολοσσαίο"
+          />
+        </div>
+
+        <!-- Δεξιά: Κάρτα εγγραφής -->
+        <section class="register-card">
+          <h1>Δημιουργία λογαριασμού</h1>
+          <p class="register-subtitle">
+            Συμπλήρωσε τα στοιχεία σου για να ξεκινήσεις την εξερεύνηση.
+          </p>
+
+          <form class="register-form" id="registerForm" novalidate>
+            <p class="register-error" role="alert" hidden></p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">Όνομα</label>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  autocomplete="given-name"
+                  placeholder="π.χ. Μαρία"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="lastName">Επίθετο</label>
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  autocomplete="family-name"
+                  placeholder="π.χ. Παπαδοπούλου"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                placeholder="example@email.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="password">Κωδικός πρόσβασης</label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  autocomplete="new-password"
+                  placeholder="•••••••••"
+                  minlength="8"
+                  aria-describedby="passwordHint"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  data-target="password"
+                  aria-label="Εμφάνιση κωδικού"
+                  aria-pressed="false"
+                >
+                  <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+              <p class="field-hint" id="passwordHint">Τουλάχιστον 8 χαρακτήρες.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Επιβεβαίωση κωδικού</label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  autocomplete="new-password"
+                  placeholder="•••••••••"
+                  minlength="8"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  data-target="confirmPassword"
+                  aria-label="Εμφάνιση επιβεβαίωσης κωδικού"
+                  aria-pressed="false"
+                >
+                  <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="terms" name="terms" required />
+              <label for="terms">
+                <!-- TODO: αντικατάσταση των # με τις αντίστοιχες σελίδες όταν δημιουργηθούν -->
+                Αποδέχομαι τους <a href="#">όρους χρήσης</a> και την <a href="#">πολιτική απορρήτου</a>.
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primary btn-register">Εγγραφή</button>
+
+            <p class="auth-switch">
+              Έχεις ήδη λογαριασμό; <a href="../login/login.html">Σύνδεση</a>
+            </p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CultureTrip Europe</p>
+    </div>
+  </footer>
+
+</body>
+</html>

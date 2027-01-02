@@ -14,6 +14,12 @@
   --surface-white: #ffffff;
   --placeholder-stone: #e1e3dc;
   --border-subtle: #dcded7;
+  --sage-surface: #e4ece6;
+  --danger: #a13e40;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -31,6 +37,7 @@ main {
 }
 
 .container {
+  width: 100%;
   max-width: 1140px;
   margin: 0 auto;
   padding: 0 24px;
@@ -46,6 +53,7 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
 }
 
 .logo {
@@ -54,12 +62,16 @@ main {
   font-weight: 700;
   text-decoration: none;
   letter-spacing: -0.3px;
+  white-space: nowrap;
 }
 
 .nav-menu ul {
   list-style: none;
   display: flex;
-  gap: 32px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 32px;
 }
 
 .nav-menu a {
@@ -84,14 +96,20 @@ main {
   background-color: var(--green-dark);
   color: #ffffff;
   text-decoration: none;
+  font-family: inherit;
   font-weight: 600;
   padding: 14px 28px;
   border-radius: 8px;
   transition: background-color 0.2s;
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background-color: var(--green-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 /* Σελίδα Σύνδεσης */
@@ -147,6 +165,12 @@ main {
   max-width: 400px;
 }
 
+.login-error {
+  color: var(--danger);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
 .login-form .form-group {
   margin-bottom: 20px;
 }
@@ -164,6 +188,7 @@ main {
   padding: 13px 16px;
   border: 1px solid #cfd3cc;
   border-radius: 8px;
+  font-family: inherit;
   font-size: 0.95rem;
   color: var(--green-dark);
   background-color: var(--surface-white);
@@ -188,6 +213,23 @@ main {
   padding: 14px 20px;
   font-size: 1rem;
   text-align: center;
+}
+
+.auth-switch {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.auth-switch a {
+  color: var(--green-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
 }
 
 /* Footer */

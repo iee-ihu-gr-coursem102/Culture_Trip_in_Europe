@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CultureTrip Europe - Διαχείριση χρηστών</title>
+  <link rel="stylesheet" href="admin_users.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="admin_users.html" class="logo">CultureTrip Europe</a>
+      <nav class="nav-menu" aria-label="Πλοήγηση διαχειριστή">
+        <ul>
+          <li><a href="admin_users.html" class="active" aria-current="page">Διαχείριση χρηστών</a></li>
+          <!-- TODO: σύνδεση με πραγματικό μηχανισμό αποσύνδεσης. -->
+          <li><button type="button" class="nav-action" disabled>Αποσύνδεση</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-page">
+    <div class="container">
+      <section class="admin-header">
+        <h1>Διαχείριση χρηστών</h1>
+        <p class="section-subtitle">Προβολή λογαριασμών και αλλαγή της κατάστασης πρόσβασης.</p>
+      </section>
+
+      <!--
+        Στατικό UI prototype: δεν διαχειρίζεται πραγματικούς λογαριασμούς.
+        Με #updated στο URL προβάλλεται η ενδεικτική κατάσταση μετά την επιβεβαίωση.
+        Τα κουμπιά παραμένουν ανενεργά έως ότου ενσωματωθούν το modal επιβεβαίωσης
+        και οι εξουσιοδοτημένες ενέργειες του backend.
+      -->
+      <div id="updated" class="state-anchor" aria-hidden="true"></div>
+
+      <section class="accounts-card" aria-labelledby="accounts-title">
+        <div class="accounts-header">
+          <h2 id="accounts-title">Λογαριασμοί χρηστών</h2>
+          <p>Ενδεικτική λίστα χρηστών</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Χρήστης</th>
+                <th scope="col">Email</th>
+                <th scope="col">Κατάσταση</th>
+                <th scope="col">Ενέργεια</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Μαρία Παπαδοπούλου</td>
+                <td>maria@example.com</td>
+                <td>
+                  <span class="status-active before-update">Ενεργός</span>
+                  <span class="status-inactive after-update">Ανενεργός</span>
+                </td>
+                <td>
+                  <button type="button" class="btn-danger before-update" disabled>Απενεργοποίηση</button>
+                  <button type="button" class="btn-secondary after-update" disabled>Ενεργοποίηση</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Νίκος Αντωνίου</td>
+                <td>nikos@example.com</td>
+                <td><span class="status-active">Ενεργός</span></td>
+                <td><button type="button" class="btn-danger" disabled>Απενεργοποίηση</button></td>
+              </tr>
+              <tr>
+                <td>Ελένη Γεωργίου</td>
+                <td>eleni@example.com</td>
+                <td><span class="status-inactive">Ανενεργός</span></td>
+                <td><button type="button" class="btn-secondary" disabled>Ενεργοποίηση</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="status-message after-update" role="status">Η κατάσταση του λογαριασμού ενημερώθηκε.</p>
+      <p class="admin-note">Η διαχείριση χρηστών είναι διαθέσιμη μόνο στους εξουσιοδοτημένους διαχειριστές.</p>
+    </div>
+  </main>
+
+</body>
+</html>

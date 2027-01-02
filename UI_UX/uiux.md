@@ -298,7 +298,17 @@ Navigation: Αρχική – Αναζήτηση – Οι διαδρομές μο
 
 ## 4. UML Use Case Diagram 
 
-**Status:** Revised draft – For team discussion
+**Status:** Updated following instructor feedback – Version 6
+
+### UML Use Case Diagram – Version 6 (Layout Revision)
+
+Επικαιροποίηση της διάταξης του διαγράμματος βάσει της ανατροφοδότησης της διδάσκουσας, χωρίς αλλαγές στις περιπτώσεις χρήσης και στις συσχετίσεις της v5.
+
+![Use Case Diagram v6](UML/Use_Case_Diagram_v6.png)
+
+- [Editable Draw.io file – v6](UML/Use_Case_Diagram_v6.drawio)
+
+---
 
 ### UML Use Case Diagram – Version 5
 
@@ -391,6 +401,17 @@ Login → Homepage – Logged in → My Routes
 Ο αρχικός έλεγχος των prototypes δεν υποκαθιστά το usability testing ή το Acceptance Testing της εφαρμογής (WP7).
 
 **Access note:** Η πρόσβαση στα interactive prototypes προϋποθέτει τα αντίστοιχα δικαιώματα πρόσβασης στο Figma.
+
+## Phase 2 – Interactive Prototypes
+
+| Prototype | Figma |
+|---|---|
+| Discover | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=173-2&t=7b6ruZmneVkOMX6g-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=173%3A2&show-proto-sidebar=1) |
+| Favourites | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=173-254&t=7b6ruZmneVkOMX6g-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=204%3A2&show-proto-sidebar=1) |
+| Administrator | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=173-1097&t=NgCYomwluGzwBpaD-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=173%3A1097&show-proto-sidebar=1) |
+| Personal Notes | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=173-866&t=1rxyeAxcPaGOgWdH-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2&show-proto-sidebar=1) |
+| First Route Creation | [View prototype](https://www.figma.com/proto/WOVGjUjHPCWKhegWkx5O86/01-%E2%80%93-Homepage?node-id=204-2&t=kTCt2byawtMhEukK-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=204%3A2&show-proto-sidebar=1) |
+
 
 ## 7. Image Credits
 

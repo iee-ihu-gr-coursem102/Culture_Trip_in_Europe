@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CultureTrip Europe - Προφίλ &amp; Ρυθμίσεις</title>
+  <link rel="stylesheet" href="profile_settings.css" />
+  <script src="../dropdown.js"></script>
+  <script src="profile_settings.js" defer></script>
+</head>
+<body>
+
+  <!-- Πάνω μπάρα πλοήγησης -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../user_index/user_index.html" class="logo">CultureTrip Europe</a>
+
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="../user_index/user_index.html">Αρχική</a></li>
+          <li><a href="../user_search/user_search.html">Αναζήτηση</a></li>
+          <li><a href="../user_favourites/user_favourites.html">Αγαπημένα</a></li>
+          <li><a href="../user_route/user_route.html">Οι διαδρομές μου</a></li>
+          <li>
+            <div class="dropdown">
+              <button type="button" onclick="myFunction()" class="dropbtn active" id="userBtn">User</button>
+              <div id="myDropdown" class="dropdown-content">
+                <a href="profile_settings.html" class="active">Προφίλ &amp; Ρυθμίσεις</a>
+                <a href="#" id="logoutBtn">Αποσύνδεση</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Ενότητα 1: Τίτλος σελίδας -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Προφίλ &amp; Ρυθμίσεις</h1>
+        <p class="section-subtitle">
+          Διαχειρίσου τα προσωπικά σου στοιχεία και την ασφάλεια του λογαριασμού σου.
+        </p>
+      </div>
+    </section>
+
+    <!-- Ενότητα 2: Περιεχόμενο προφίλ και ρυθμίσεων -->
+    <section class="profile-section">
+      <div class="container">
+        <div class="profile-layout">
+
+          <!-- Αριστερά: Σύνοψη προφίλ -->
+          <aside class="profile-summary-card">
+            <div class="avatar" id="avatarInitials" aria-hidden="true">U</div>
+            <h2 class="summary-name" id="summaryName">Χρήστης</h2>
+            <p class="summary-email" id="summaryEmail">—</p>
+
+            <hr class="summary-divider" />
+
+            <div class="summary-stats">
+              <a href="../user_favourites/user_favourites.html" class="stat-item">
+                <span class="stat-value" id="favouritesCount">0</span>
+                <span class="stat-label">Αγαπημένα</span>
+              </a>
+              <a href="../user_route/user_route.html" class="stat-item">
+                <span class="stat-value" id="routesCount">0</span>
+                <span class="stat-label">Διαδρομές</span>
+              </a>
+            </div>
+          </aside>
+
+          <!-- Δεξιά: Κάρτες ρυθμίσεων -->
+          <div class="settings-column">
+
+            <!-- Κάρτα 1: Προσωπικά στοιχεία -->
+            <section class="settings-card">
+              <h2>Προσωπικά στοιχεία</h2>
+              <form id="profileForm" class="settings-form" novalidate>
+                <p class="form-message" id="profileMessage" role="status" hidden></p>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="firstName">Όνομα</label>
+                    <input
+                      type="text"
+                      id="firstName"
+                      name="firstName"
+                      autocomplete="given-name"
+                      placeholder="π.χ. Μαρία"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="lastName">Επίθετο</label>
+                    <input
+                      type="text"
+                      id="lastName"
+                      name="lastName"
+                      autocomplete="family-name"
+                      placeholder="π.χ. Παπαδοπούλου"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="example@email.com"
+                    required
+                  />
+                </div>
+
+                <button type="submit" class="btn-primary" id="saveProfileBtn">
+                  Αποθήκευση αλλαγών
+                </button>
+              </form>
+            </section>
+
+            <!-- Κάρτα 2: Αλλαγή κωδικού -->
+            <section class="settings-card">
+              <h2>Αλλαγή κωδικού</h2>
+              <form id="passwordForm" class="settings-form" novalidate>
+                <p class="form-message" id="passwordMessage" role="status" hidden></p>
+
+                <div class="form-group">
+                  <label for="currentPassword">Τρέχων κωδικός</label>
+                  <div class="password-wrapper">
+                    <input
+                      type="password"
+                      id="currentPassword"
+                      name="currentPassword"
+                      autocomplete="current-password"
+                      placeholder="•••••••••"
+                      required
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password"
+                      data-target="currentPassword"
+                      aria-label="Εμφάνιση τρέχοντος κωδικού"
+                      aria-pressed="false"
+                    >
+                      <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                      <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="newPassword">Νέος κωδικός</label>
+                    <div class="password-wrapper">
+                      <input
+                        type="password"
+                        id="newPassword"
+                        name="newPassword"
+                        autocomplete="new-password"
+                        placeholder="•••••••••"
+                        minlength="8"
+                        aria-describedby="newPasswordHint"
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="newPassword"
+                        aria-label="Εμφάνιση νέου κωδικού"
+                        aria-pressed="false"
+                      >
+                        <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                          <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                          <line x1="1" y1="1" x2="23" y2="23"></line>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="confirmPassword">Επιβεβαίωση κωδικού</label>
+                    <div class="password-wrapper">
+                      <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        autocomplete="new-password"
+                        placeholder="•••••••••"
+                        minlength="8"
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="confirmPassword"
+                        aria-label="Εμφάνιση επιβεβαίωσης κωδικού"
+                        aria-pressed="false"
+                      >
+                        <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                          <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                          <line x1="1" y1="1" x2="23" y2="23"></line>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="field-hint" id="newPasswordHint">Τουλάχιστον 8 χαρακτήρες.</p>
+
+                <button type="submit" class="btn-outline" id="savePasswordBtn">
+                  Ενημέρωση κωδικού
+                </button>
+              </form>
+            </section>
+
+            <!-- Κάρτα 3: Διαγραφή λογαριασμού -->
+            <section class="settings-card danger-card">
+              <h2>Διαγραφή λογαριασμού</h2>
+              <p class="danger-text">
+                Η ενέργεια αυτή είναι μόνιμη και δεν μπορεί να αναιρεθεί.
+              </p>
+              <p class="form-message" id="deleteMessage" role="alert" hidden></p>
+              <button type="button" class="btn-danger" id="deleteAccountBtn">
+                Διαγραφή λογαριασμού
+              </button>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CultureTrip Europe</p>
+    </div>
+  </footer>
+
+</body>
+</html>

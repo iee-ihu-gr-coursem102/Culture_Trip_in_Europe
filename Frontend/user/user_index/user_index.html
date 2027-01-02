@@ -18,15 +18,14 @@
         <ul>
           <li><a href="user_index.html" class="active">Αρχική</a></li>
           <li><a href="../user_search/user_search.html">Αναζήτηση</a></li>
-          <!-- Άλλαξε το href με το πραγματικό αρχείο/path της σελίδας διαδρομών -->
+          <li><a href="../user_favourites/user_favourites.html">Αγαπημένα</a></li>
           <li><a href="../user_route/user_route.html">Οι διαδρομές μου</a></li>
           <li>
             <div class="dropdown">
-              <button onclick="myFunction()" class="dropbtn">User</button> <!-- αλλαγή ώστε να φαίνεται ο χρήστης -->
+              <button type="button" onclick="myFunction()" class="dropbtn" id="userBtn">User</button>
               <div id="myDropdown" class="dropdown-content">
-                <a href="#">Profile</a>
-                <a href="#">Settings</a>
-                <a href="#">Logout</a>
+                <a href="../profile/profile_settings.html">Προφίλ &amp; Ρυθμίσεις</a>
+                <a href="#" id="logoutBtn">Αποσύνδεση</a>
               </div>
             </div>
           </li>

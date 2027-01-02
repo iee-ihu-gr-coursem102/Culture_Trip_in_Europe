@@ -1,14 +1,24 @@
 import os
+import secrets
 from pathlib import Path
 
 import click
-from flask import Flask, abort, g, send_from_directory
+from flask import Flask, abort, g, jsonify, redirect, request, send_from_directory, session, url_for
+from mysql.connector import Error as MySQLError
+from werkzeug.security import check_password_hash
+
+from repositories.users import UserRepository
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = PROJECT_DIR / "Frontend"
 DATABASE_DIR = PROJECT_DIR / "Database"
 
 app = Flask(__name__, static_folder=None)
+app.secret_key = secrets.token_bytes(32)
+app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
+
+LOGIN_PAGE = "common/login/login.html"
+USER_HOME = "user/user_index/user_index.html"
 
 
 def connect_mysql(database):
@@ -36,12 +46,46 @@ def close_db(error):
         connection.close()
 
 
+@app.post("/api/login")
+def login():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not all(isinstance(data.get(key), str) for key in ("email", "password")):
+        return jsonify(error="Συμπλήρωσε το email και τον κωδικό πρόσβασης."), 400
+
+    email = data["email"].strip()
+    password = data["password"]
+    try:
+        users = UserRepository(get_db())
+        user = users.find_by_email(email) if email and password else None
+        if not user or not check_password_hash(user["password_hash"], password):
+            return jsonify(error="Λανθασμένο email ή κωδικός πρόσβασης."), 401
+        users.record_login(user["user_id"])
+    except MySQLError:
+        return jsonify(error="Η σύνδεση δεν είναι διαθέσιμη αυτή τη στιγμή."), 503
+
+    session.clear()
+    session["user_id"] = user["user_id"]
+    return jsonify(redirect=url_for("frontend_file", filename=USER_HOME))
+
+
+@app.post("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("frontend_file", filename=LOGIN_PAGE), code=303)
+
+
 @app.get("/")
 @app.get("/<path:filename>")
 def frontend_file(filename="index.html"):
     file_type = Path(filename).suffix.lower()
     if file_type not in {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".svg", ".webp", ".ico"}:
         abort(404)
+    if file_type == ".html" and filename.lower().startswith("user/"):
+        if "user_id" not in session:
+            return redirect(url_for("frontend_file", filename=LOGIN_PAGE))
+        response = send_from_directory(FRONTEND_DIR, filename)
+        response.cache_control.no_store = True
+        return response
     return send_from_directory(FRONTEND_DIR, filename)
 
 

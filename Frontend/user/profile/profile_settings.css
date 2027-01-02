@@ -1,0 +1,503 @@
+/* Βασικό Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Γήινα χρώματα */
+:root {
+  --bg-cream: #f6f5f0;
+  --green-dark: #22392e;
+  --green-hover: #172820;
+  --text-muted: #626b66;
+  --surface-white: #ffffff;
+  --placeholder-stone: #e1e3dc;
+  --border-subtle: #dcded7;
+  --sage-surface: #e4ece6;
+  --danger: #a13e40;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--green-dark);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Πάνω μπάρα (Navbar) */
+.navbar {
+  background-color: var(--green-dark);
+  padding: 18px 0;
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+}
+
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 32px;
+}
+
+.nav-menu a {
+  color: #e6eae7;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+  color: #ffffff;
+}
+
+.nav-menu a.active {
+  color: #d4c59a;
+  font-weight: 600;
+}
+
+/* Ενότητα Τίτλου */
+.page-header {
+  padding: 56px 0 36px;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--green-dark);
+  margin-bottom: 10px;
+  letter-spacing: -0.4px;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+/* Κουμπιά */
+.btn-primary,
+.btn-outline,
+.btn-danger {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--green-dark);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--green-hover);
+}
+
+.btn-outline {
+  border-color: var(--green-dark);
+  color: var(--green-dark);
+  background-color: transparent;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--green-dark);
+  color: #ffffff;
+}
+
+.btn-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+  background-color: transparent;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-primary:disabled,
+.btn-outline:disabled,
+.btn-danger:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Ενότητα Προφίλ & Ρυθμίσεων */
+.profile-section {
+  padding: 0 0 80px;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* Αριστερή κάρτα σύνοψης */
+.profile-summary-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 36px 24px 28px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(34, 57, 46, 0.05);
+}
+
+.avatar {
+  width: 108px;
+  height: 108px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background-color: var(--sage-surface);
+  color: var(--green-dark);
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+
+.summary-email {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.summary-divider {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 24px 0 20px;
+}
+
+.summary-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.2s;
+}
+
+.stat-item:hover {
+  background-color: var(--bg-cream);
+}
+
+.stat-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--green-dark);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Δεξιά στήλη ρυθμίσεων */
+.settings-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.settings-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 30px 32px;
+  box-shadow: 0 2px 12px rgba(34, 57, 46, 0.05);
+}
+
+.settings-card h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 20px;
+}
+
+.danger-card h2 {
+  color: var(--danger);
+  margin-bottom: 8px;
+}
+
+.danger-text {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  margin-bottom: 20px;
+}
+
+/* Φόρμες */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.settings-form .form-group {
+  margin-bottom: 18px;
+}
+
+.settings-form label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 8px;
+}
+
+.settings-form input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cfd3cc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--green-dark);
+  background-color: var(--surface-white);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.settings-form input::placeholder {
+  color: #8f9691;
+}
+
+.settings-form input:focus {
+  border-color: var(--green-dark);
+  box-shadow: 0 0 0 3px rgba(34, 57, 46, 0.1);
+}
+
+/* Πεδία κωδικού με κουμπί εμφάνισης */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 46px;
+}
+
+.password-wrapper input::-ms-reveal,
+.password-wrapper input::-ms-clear {
+  display: none;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.toggle-password:hover {
+  color: var(--green-dark);
+}
+
+.toggle-password:focus-visible {
+  outline: 2px solid var(--green-dark);
+  border-radius: 4px;
+}
+
+.field-hint {
+  margin: -8px 0 20px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Μηνύματα επιτυχίας / σφάλματος */
+.form-message {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.form-message.is-error {
+  color: var(--danger);
+  background-color: #f9eeee;
+  border: 1px solid #e9c9c9;
+}
+
+.form-message.is-success {
+  color: var(--green-dark);
+  background-color: var(--sage-surface);
+  border: 1px solid #c7d6cb;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 24px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .page-header {
+    padding: 40px 0 28px;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .settings-card {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .settings-card .btn-primary,
+  .settings-card .btn-outline,
+  .settings-card .btn-danger {
+    width: 100%;
+  }
+}
+
+/* Dropdown */
+.dropbtn {
+  background-color: var(--green-dark);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #e6eae7;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.dropbtn:hover {
+  color: #ffffff;
+}
+
+.dropbtn.active {
+  color: #d4c59a;
+  font-weight: 600;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: #f1f1f1;
+  min-width: 180px;
+  overflow: auto;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.dropdown-content a {
+  color: #000000;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.nav-menu .dropdown-content a.active {
+  color: var(--green-dark);
+  font-weight: 600;
+  background-color: #e4e4e4;
+}
+
+.dropdown-content a:hover {
+  background-color: #dddddd;
+  color: #000000;
+}
+
+.show {
+  display: block;
+}
