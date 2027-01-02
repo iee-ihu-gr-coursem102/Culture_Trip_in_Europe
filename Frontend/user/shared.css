@@ -1,0 +1,445 @@
+/* ==========================================================================
+   shared_ui.css
+   Κοινά στυλ για τις καρδούλες αγαπημένων, το κουμπί αγαπημένων στις
+   λεπτομέρειες τεκμηρίου και τα δύο αναδυόμενα παράθυρα (modals) διαδρομών.
+   Χρησιμοποιεί τις ίδιες CSS μεταβλητές (:root) με τις υπόλοιπες σελίδες.
+   ========================================================================== */
+
+/* Κλειδώνει το scroll της σελίδας όσο είναι ανοιχτό κάποιο modal */
+body.ct-modal-open {
+  overflow: hidden;
+}
+
+/* Εξασφαλίζει ότι τα κρυμμένα modals δεν εμφανίζονται ποτέ */
+.ct-modal-overlay[hidden] {
+  display: none !important;
+}
+
+/* ----- Καρδούλα αγαπημένων στις κάρτες αναζήτησης ----- */
+
+/* Πάνω σειρά μέσα στην κάρτα: τίτλος αριστερά, καρδούλα δεξιά */
+.artifact-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Επιτρέπει στους μεγάλους τίτλους να σπάνε σωστά χωρίς να σπρώχνουν την καρδούλα */
+.artifact-card-top > :first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+/* Στρογγυλό κουμπί καρδούλας */
+.fav-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle, #dcded7);
+  background-color: var(--surface-white, #ffffff);
+  color: var(--green-dark, #22392e);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.2s, transform 0.15s, color 0.2s, background-color 0.2s;
+}
+
+.fav-icon-btn:hover {
+  border-color: var(--green-dark, #22392e);
+  background-color: var(--bg-cream, #f6f5f0);
+}
+
+.fav-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.fav-icon-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Ενεργή κατάσταση (όταν το τεκμήριο είναι στα αγαπημένα) */
+.fav-icon-btn.is-active {
+  color: var(--danger, #a13e40);
+  border-color: var(--border-subtle, #dcded7);
+}
+
+.fav-icon-btn.is-active svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+/* Περίγραμμα εστίασης για πλοήγηση με πληκτρολόγιο */
+.fav-icon-btn:focus-visible,
+.btn-detail-fav:focus-visible,
+.ct-modal-close:focus-visible,
+.ct-btn:focus-visible {
+  outline: 2px solid var(--green-dark, #22392e);
+  outline-offset: 2px;
+}
+
+/* ----- Κουμπί αγαπημένων στη σελίδα λεπτομερειών (artifact_detail) ----- */
+
+.btn-detail-fav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background-color: var(--surface-white, #ffffff);
+  color: var(--green-dark, #22392e);
+  border: 1.5px solid var(--border-subtle, #dcded7);
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-detail-fav:hover {
+  border-color: var(--green-dark, #22392e);
+  background-color: var(--bg-cream, #f6f5f0);
+}
+
+.btn-detail-fav svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Ενεργή κατάσταση στις λεπτομέρειες (σκούρο πράσινο κουμπί) */
+.btn-detail-fav.is-active {
+  background-color: var(--green-dark, #22392e);
+  border-color: var(--green-dark, #22392e);
+  color: #ffffff;
+}
+
+.btn-detail-fav.is-active:hover {
+  background-color: var(--green-hover, #172820);
+  border-color: var(--green-hover, #172820);
+}
+
+.btn-detail-fav.is-active svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+/* Μήνυμα επιβεβαίωσης κάτω από την εικόνα στις λεπτομέρειες */
+.detail-fav-status {
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--green-dark, #22392e);
+}
+
+/* ----- Αναδυόμενα παράθυρα (Modals) διαδρομών ----- */
+
+/* Σκούρο ημιδιαφανές φόντο πίσω από το modal */
+.ct-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(23, 40, 32, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* Το λευκό πλαίσιο του modal */
+.ct-modal {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background-color: var(--surface-white, #ffffff);
+  border: 1px solid var(--border-subtle, #dcded7);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 20px 48px rgba(23, 40, 32, 0.22);
+  color: var(--green-dark, #22392e);
+}
+
+.ct-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+/* Κουμπί κλεισίματος (X) */
+.ct-modal-close {
+  background: none;
+  border: none;
+  color: var(--green-dark, #22392e);
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: -4px -6px 0 0;
+  transition: background-color 0.15s;
+}
+
+.ct-modal-close:hover {
+  background-color: var(--bg-cream, #f6f5f0);
+}
+
+/* Στρογγυλό εικονίδιο διαδρομής στο modal δημιουργίας */
+.ct-modal-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--sage-surface, #e4ece6);
+  color: var(--green-dark, #22392e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.ct-modal-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.25px;
+  color: var(--green-dark, #22392e);
+  margin: 0;
+}
+
+.ct-modal-subtitle {
+  font-size: 0.94rem;
+  color: var(--text-muted, #626b66);
+  line-height: 1.5;
+  margin: 6px 0 20px;
+}
+
+/* Μηνύματα σφάλματος ή επιτυχίας μέσα στα modals */
+.ct-modal-message {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.ct-modal-message.is-error {
+  color: var(--danger, #a13e40);
+  background-color: #f9eeee;
+  border: 1px solid #e9c9c9;
+}
+
+.ct-modal-message.is-success {
+  color: var(--green-dark, #22392e);
+  background-color: var(--sage-surface, #e4ece6);
+  border: 1px solid #c7d6cb;
+}
+
+/* Λίστα επιλογής διαδρομών (radio buttons) */
+.ct-route-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ct-route-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  border: 1.5px solid #9aa49e;
+  border-radius: 10px;
+  background-color: var(--surface-white, #ffffff);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.ct-route-option:hover {
+  border-color: var(--green-dark, #22392e);
+}
+
+.ct-route-option.is-selected {
+  background-color: #eef2ee;
+  border-color: var(--green-dark, #22392e);
+}
+
+.ct-route-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green-dark, #22392e);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ct-route-option-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--green-dark, #22392e);
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.ct-route-option-badge {
+  font-size: 0.8rem;
+  color: var(--text-muted, #626b66);
+  white-space: nowrap;
+}
+
+/* Πλαίσιο όταν ο χρήστης δεν έχει φτιάξει ακόμη καμία διαδρομή */
+.ct-route-empty {
+  text-align: center;
+  padding: 24px 16px;
+  margin-bottom: 20px;
+  background-color: var(--bg-cream, #f6f5f0);
+  border: 1px solid var(--border-subtle, #dcded7);
+  border-radius: 10px;
+}
+
+.ct-route-empty p {
+  font-size: 0.94rem;
+  color: var(--text-muted, #626b66);
+  margin-bottom: 14px;
+}
+
+/* Πεδία φόρμας στο modal "Νέα πολιτιστική διαδρομή" */
+.ct-form-group {
+  margin-bottom: 16px;
+}
+
+.ct-form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--green-dark, #22392e);
+  margin-bottom: 6px;
+}
+
+.ct-label-optional {
+  font-weight: 400;
+  color: var(--text-muted, #626b66);
+}
+
+.ct-form-group input[type="text"],
+.ct-form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #cfd3cc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--green-dark, #22392e);
+  background-color: var(--surface-white, #ffffff);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ct-form-group textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.ct-form-group input::placeholder,
+.ct-form-group textarea::placeholder {
+  color: #8f9691;
+}
+
+.ct-form-group input:focus,
+.ct-form-group textarea:focus {
+  border-color: var(--green-dark, #22392e);
+  box-shadow: 0 0 0 3px rgba(34, 57, 46, 0.1);
+}
+
+.ct-required-note {
+  font-size: 0.8rem;
+  color: var(--text-muted, #626b66);
+  margin: -6px 0 20px;
+}
+
+/* Κουμπιά κάτω μέρους των modals (Ακύρωση / Προσθήκη / Δημιουργία) */
+.ct-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.ct-modal-actions.is-equal > .ct-btn {
+  flex: 1;
+}
+
+.ct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.ct-btn-primary {
+  background-color: var(--green-dark, #22392e);
+  color: #ffffff;
+}
+
+.ct-btn-primary:hover:not(:disabled) {
+  background-color: var(--green-hover, #172820);
+}
+
+.ct-btn-outline {
+  background-color: var(--surface-white, #ffffff);
+  color: var(--green-dark, #22392e);
+  border-color: var(--green-dark, #22392e);
+}
+
+.ct-btn-outline:hover:not(:disabled) {
+  background-color: var(--bg-cream, #f6f5f0);
+}
+
+.ct-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Προσαρμογή σε κινητά */
+@media (max-width: 520px) {
+  .ct-modal {
+    padding: 22px 18px 20px;
+  }
+
+  .ct-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .ct-btn {
+    width: 100%;
+  }
+}
